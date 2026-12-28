@@ -35,3 +35,7 @@ Las preguntas están al principio del script de `index.html`:
 Cambiar el texto de una pregunta borra su historial de aciertos y fallos.
 
 Si ves una respuesta mal, abre una incidencia.
+
+## Licencia
+
+[MIT](LICENSE).
