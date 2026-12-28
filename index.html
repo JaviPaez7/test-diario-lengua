@@ -1,0 +1,3884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test diario de lengua</title>
+<meta name="description" content="Examen diario de ortografía y gramática con el formato de la Guardia Civil, repaso de fallos y consejos de la semana.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1d3fae">
+<meta name="apple-mobile-web-app-title" content="Test diario">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#141b38,#eef1ff);--soft:light-dark(#5a6283,#a9b2d8);--line:light-dark(#c9d0ea,#36406e);--blue:#1d3fae;--pen:light-dark(#1d3fae,#9db4ff);--red:light-dark(#c9211e,#ff8a80);--ok:light-dark(#0b7a45,#6fdca4);--redbg:light-dark(#fdeceb,#3a1a26);--okbg:light-dark(#e6f6ed,#12352f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:20px 16px 0}
+header>div,main{max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#racha{white-space:nowrap;font-size:15px}
+h1{font-size:22px;line-height:1.1;margin:0}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 12px}
+nav{display:flex;gap:4px;margin-top:16px}
+nav button{flex:1;min-height:46px;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px 16px 56px}
+.hoja{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:24px}
+.hoja i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.hoja .s{background:var(--ok);border-color:var(--ok)}.hoja .n{background:var(--red);border-color:var(--red)}.hoja .a{border-color:var(--pen)}
+.tema{color:var(--soft);font-size:15px;margin:0 0 4px}
+.preg{font-size:26px;line-height:1.25;font-weight:700;margin:0 0 20px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-bottom:10px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:inherit;font-family:inherit;font-size:20px;line-height:1.25;text-align:left;cursor:pointer}
+.op b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-size:16px}
+.op[disabled]{cursor:default;opacity:1;color:var(--ink)}
+.op.s{border-color:var(--ok);background:var(--okbg)}.op.s b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.op.n{border-color:var(--red);background:var(--redbg)}.op.n b{background:var(--red);border-color:var(--red);color:var(--bg)}
+.res{margin:16px 0}
+.res strong{font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;border:2px solid var(--blue);border-radius:12px;background:var(--blue);color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn.w{width:100%}
+.btn.o{background:transparent;color:var(--pen);border-color:var(--pen)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.nota{font-size:64px;line-height:1;font-weight:700;color:var(--pen);margin:0 0 4px}
+ul{list-style:none;padding:0;margin:0}
+li{padding:12px 0;border-top:1px solid var(--line)}
+li b{display:block;font-size:18px}
+li small,.peq{color:var(--soft);font-size:15px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--pen)}
+.bt{display:flex;justify-content:space-between;gap:12px}
+label{display:block;font-weight:700;margin-bottom:4px}
+select,input{min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px}
+.fila>div{flex:1 1 140px}.fila select,.fila input{width:100%}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+a{color:var(--pen)}
+.sep{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.orden{font-weight:700;font-size:19px;margin-bottom:18px}.orden span{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.frase{font-size:23px;line-height:2.5;margin:0 0 20px}
+.sub{font:inherit;line-height:1.2;color:inherit;background:transparent;border:0;border-bottom:3px solid var(--pen);border-radius:6px 6px 0 0;padding:6px 5px 4px;margin:0 1px;position:relative;cursor:pointer}
+.sub small{position:absolute;left:50%;top:100%;transform:translate(-50%,3px);font-size:13px;line-height:1;color:var(--soft)}
+.sub[aria-pressed=true],.op[aria-pressed=true]{background:var(--redbg);border-color:var(--red)}
+.op[aria-pressed=true] b{background:var(--red);border-color:var(--red);color:var(--bg)}
+.sub[disabled]{cursor:default;color:var(--ink)}
+.sub.s,.op.s[aria-pressed=true]{background:var(--okbg);border-color:var(--ok)}.op.s[aria-pressed=true] b{background:var(--ok);border-color:var(--ok)}
+.sub.n{background:var(--redbg);border-color:var(--red)}
+.exp{margin:0 0 16px}.partes{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="top"><h1>Test diario de lengua</h1><span id="racha"></span></div>
+  <nav role="tablist">
+    <button role="tab" id="t-hoy">Hoy</button>
+    <button role="tab" id="t-fallos">Fallos</button>
+    <button role="tab" id="t-semana">Semana</button>
+    <button role="tab" id="t-aviso">Aviso</button>
+  </nav>
+</div></header>
+<main id="vista" aria-live="polite"></main>
+<script>
+// Banco de preguntas. Para añadir más, copia una línea y cambia el contenido.
+// ORTOGRAFÍA: "correcta|errónea|errónea;nota opcional". La primera es siempre la buena.
+// GRAMÁTICA: [tema, "frase con ___", "correcta|errónea|errónea", "explicación"].
+
+const TEMAS = {
+  bv: { n: "B y V", t: "Van con b los verbos en -bir (percibir, prohibir), menos hervir, servir y vivir, y todo lo que lleve br o bl. Tras n, d y b se escribe v: enviar, advertir, obvio." },
+  gj: { n: "G y J", t: "Se escriben con j las palabras en -aje y -jería, y los pasados de decir, traer y -ducir (dije, traje, conduje). Van con g los verbos en -ger y -gir, menos tejer y crujir." },
+  h: { n: "H", t: "Llevan h todas las que empiezan por hue-, hie- y hum- más vocal. Ojo con las familias que la pierden: hueso y osamenta, hueco y oquedad, huérfano y orfandad. Exuberante, exonerar y exorbitante van sin h." },
+  lly: { n: "LL e Y", t: "Terminan en -illo, -illa y -ullir con ll. Se escriben con y las que llevan ad-, dis- o sub- delante (disyuntiva, subrayar) y la sílaba -yec- (inyección, trayecto)." },
+  xs: { n: "X y S", t: "Se escriben con x las que empiezan por ex- más pr o pl (expresar, explicar), pero espléndido y esplendor van con s. No mezcles espectador (el que mira) con expectativa (lo que se espera)." },
+  cz: { n: "C, CC, SC y Z", t: "Hay cc cuando en la familia aparece ct: infracción, infractor. Si no aparece, una sola c: discreción, discreto. Con sc, memoriza el grupo: absceso, víscera, plebiscito, consciente." },
+  til: { n: "Tildes", t: "Las llanas en -n no llevan tilde (examen, imagen), pero su plural esdrújulo sí (exámenes, imágenes). Los monosílabos no se tildan (fue, dio, vio, ti), salvo los que se distinguen por la tilde, como tú o mí. El hiato de i o u tónica siempre: raíz, baúl." },
+  jun: { n: "Juntas o separadas", t: "Se separan a través, a veces, o sea, a gusto, en serio y de repente. Los prefijos van pegados y, si la palabra empieza por r, esta se dobla: contrarreloj, infrarrojo, autorretrato." },
+  mnr: { n: "MP, MB, NV y RR", t: "Delante de p y b se escribe m, y delante de v, n: también, envidia. Detrás de n, l y s la r suena fuerte pero se escribe sencilla: enredo, alrededor, Israel." },
+  otr: { n: "Palabras trampa", t: "Son errores que se pegan de oído. Escribe cada una en una frase corta y léela en voz alta sílaba a sílaba: me-te-o-ro-lo-gí-a, den-tí-fri-co, in-fli-gir." },
+  porq: { n: "Porque y por qué", t: "Pregunta: por qué. Respuesta: porque. Si admite «el» delante, es el porqué. Si puedes decir «por el que» o «por la que», es por que." },
+  sino: { n: "Sino y si no", t: "Si puedes meter el sujeto en medio («si tú no…»), va separado. Si corrige lo que acabas de negar, es sino; y ante un verbo conjugado, sino que." },
+  hab: { n: "Haber y hacer", t: "Haber, cuando indica que algo existe, va siempre en singular: había muchos, habrá pruebas, ha habido problemas. Lo mismo con hacer y el tiempo: hace dos años." },
+  que: { n: "Que y de que", t: "Cambia la frase por «eso». Si dices «estoy seguro de eso», es de que. Si dices «pienso eso», es que." },
+  homo: { n: "Suenan igual", t: "Echar, de tirar, va sin h; hecho, de hacer, con h. Haber es verbo; a ver es mirar. Haya es de haber; halla es encuentra; ahí es un lugar." },
+  dia: { n: "Tilde que distingue", t: "Cambia la palabra: aún es todavía, aun es incluso; mas es pero; dé y sé son verbos. Qué, cuál o cómo llevan tilde también en las preguntas indirectas." },
+  ver: { n: "Formas del verbo", t: "Repasa los pasados irregulares: anduve, cupo, trajeron, dijeron, conduje, satisfizo, previó. Tras un «si» de condición nunca va el condicional: si tuviera, no si tendría." },
+  con: { n: "Concordancia y pronombres", t: "Agua, área o arma son femeninas aunque lleven «el»: el agua fría, la misma área. El complemento indirecto es le o les, también para ella: a María le dieron." },
+  pun: { n: "Puntuación y mayúsculas", t: "Nunca pongas coma entre el sujeto y su verbo. El nombre de la persona a la que hablas va entre comas. Días, meses e idiomas van en minúscula." },
+};
+const GRAMATICA = ["porq", "sino", "hab", "que", "homo", "dia", "ver", "con", "pun"];
+
+const PALABRAS = {
+  bv: `absorber|absorver
+hervir|herbir|ervir;Hervir, servir y vivir son las excepciones en -vir.
+vislumbrar|bislumbrar|vislumvrar
+bóveda|vóveda|bóbeda
+vaivén|baivén|vaibén
+desbaratar|desvaratar
+cerbatana|cervatana
+imberbe|inverbe|imverbe;Delante de b se escribe m.
+verbena|berbena|vervena
+lascivo|lascibo
+subvención|subención|suvención
+obvio|ovio|obio
+vagabundo|bagabundo|vagavundo;Todas las acabadas en -bundo van con b.
+avestruz|abestruz
+percibir|percivir
+esbelto|esvelto
+inverosímil|inberosímil|inverosimil
+advertir|adbertir|alvertir
+víbora|bíbora|vívora
+herbívoro|hervívoro|herbíboro
+abyecto|avyecto|abllecto
+escarbar|excarbar|escarvar
+bulevar|bulebar|vulevar
+adjetivo|adjetibo|agetivo`,
+  gj: `garaje|garage;Toda palabra en -aje va con j.
+sabotaje|sabotage|savotaje
+extranjero|extrangero|estranjero
+crujir|crugir;Crujir y tejer son excepciones a los verbos en -gir y -ger.
+conserje|conserge
+injerencia|ingerencia;Viene de injerir (entrometerse), no de ingerir (tragar).
+cónyuge|cónyugue|cónyuje;Se lee «cónyuje», nunca «cónyugue».
+hereje|herege|ereje
+apoplejía|apoplegía
+paradójico|paradógico
+jengibre|gengibre|jenjibre
+vestigio|vestijio
+berenjena|berengena|verenjena
+majestad|magestad
+tarjeta|targeta
+condujeron|condugeron|conducieron
+sufragio|sufrajio
+digerir|dijerir
+cirugía|cirujía|cirujia;Cirugía con g, pero cirujano con j.
+hemorragia|hemorrajia|emorragia
+ligereza|lijereza
+vejiga|vegiga|bejiga
+exigente|exijente
+dirijo|dirigo;Dirigir cambia la g por j ante a y o: dirijo, dirija.`,
+  h: `exhaustivo|exaustivo|exhautivo
+exuberante|exhuberante
+exhibir|exibir|exhivir
+inhibir|inibir|inhivir
+prohibir|proibir|prohivir
+ahínco|aínco|ahinco
+vehemente|veemente|behemente
+almohada|almoada
+alhaja|alaja
+cohibir|coibir|cohivir
+coherencia|coerencia
+adherir|aderir
+anhelo|anelo
+inherente|inerente
+orfandad|horfandad;Huérfano lleva h por empezar por hue-; orfandad no.
+oquedad|hoquedad;Hueco lleva h por empezar por hue-; oquedad no.
+osamenta|hosamenta;Hueso lleva h por empezar por hue-; osamenta no.
+desahucio|desaucio|deshaucio
+hostil|ostil
+exhortar|exortar
+exhalar|exalar
+exonerar|exhonerar
+exorbitante|exhorbitante
+zanahoria|zanaoria|zanaória
+enhebrar|enebrar`,
+  lly: `yacimiento|llacimiento
+zambullir|zambuyir
+inyección|inllección|inyeción
+subrayar|subrallar|surrayar
+hallazgo|hayazgo|allazgo
+ensayar|ensallar
+soslayar|soslallar
+escayola|escallola
+proyectil|prollectil
+metralla|metraya
+vasallo|vasayo|basallo
+disyuntiva|disllunctiva|disyunctiva
+trayecto|trallecto
+atropello|atropeyo
+bullicio|buyicio
+ayunar|allunar`,
+  xs: `espectador|expectador;El que mira un espectáculo, con s.
+expectativa|espectativa;Lo que se espera, con x.
+escéptico|excéptico|excéctico
+espléndido|expléndido
+esplendor|explendor
+estricto|extricto
+extravagante|estravagante
+auxilio|ausilio|auxílio
+asfixia|axfisia|asfisia
+inexorable|inesorable|inexhorable
+espontáneo|expontáneo
+extinguir|estinguir
+yuxtaponer|yustaponer
+pretexto|pretesto
+estrangular|extrangular
+estremecer|extremecer
+explanada|esplanada
+exprimir|esprimir`,
+  cz: `absceso|abceso|adceso
+consciente|conciente
+disciplina|diciplina
+víscera|vícera|bíscera
+plebiscito|plebicito
+adolescencia|adolecencia
+discernir|dicernir
+conexión|conección
+reflexión|reflección
+concreción|concrección;Concreto no lleva ct: una sola c.
+objeción|objección
+aflicción|aflición
+inflación|inflacción;Subida de precios, con una sola c.
+sujeción|sujección
+contrición|contricción
+infracción|infración;Infractor lleva ct: doble c.
+discreción|discrección;Discreto no lleva ct: una sola c.
+satisfacción|satisfación
+suscitar|sucitar
+obsceno|obceno
+escasez|escasés|escacez
+fascículo|facículo
+oscilar|ocilar
+idiosincrasia|idiosincracia
+coacción|coación
+occidente|ocidente`,
+  til: `ti|tí;No hay otro «ti» del que distinguirlo.
+fue|fué;Es una sola sílaba: no lleva tilde.
+vio|vió;Es una sola sílaba: no lleva tilde.
+examen|exámen;Es llana y acaba en n: no lleva tilde.
+exámenes|examenes;Es esdrújula: siempre lleva tilde. El singular, examen, no la lleva.
+imagen|imágen;Es llana y acaba en n: no lleva tilde.
+joven|jóven;Es llana y acaba en n: no lleva tilde.
+volumen|volúmen;Es llana y acaba en n: no lleva tilde.
+resumen|resúmen;Es llana y acaba en n: no lleva tilde.
+origen|orígen;Es llana y acaba en n: no lleva tilde.
+caracteres|carácteres;Cambia el acento de sitio: carácter, caracteres.
+regímenes|régimenes|regimenes;Cambia el acento de sitio: régimen, regímenes.
+especímenes|espécimenes|especimenes;Es esdrújula: siempre lleva tilde.
+heroico|heróico;Es llana, he-ROI-co, y acaba en vocal: no lleva tilde.
+construido|construído;Las dos vocales cerradas ui forman siempre diptongo.
+huida|huída;Las vocales i y u juntas forman siempre diptongo: no hay hiato que marcar.
+guion|guión;Desde la Ortografía de 2010 se escribe sin tilde.
+ciempiés|ciempies;Es aguda y acaba en s: lleva tilde, aunque pies vaya sin ella.
+decimoséptimo|décimoséptimo|decimoseptimo;Es esdrújula y solo se marca la última parte: décimo pierde su tilde.
+fácilmente|facilmente;Los adverbios en -mente conservan la tilde del adjetivo.
+raíz|raiz;Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.
+oído|oido;Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.
+reír|reir;Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.
+prohíbe|prohibe;La h no rompe el hiato: pro-hí-be.
+vehículo|vehiculo;Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.
+bíceps|biceps;Las llanas acabadas en dos consonantes llevan tilde.
+libido|líbido;Es llana, li-BI-do, y acaba en vocal: no lleva tilde. No la confundas con lívido (pálido), que es esdrújula.
+hincapié|hincapie;Es aguda y acaba en vocal: lleva tilde.
+averigüéis|averiguéis|averigüeis;Es aguda y acaba en s: lleva tilde. La diéresis indica que la u suena.
+lingüística|linguística|lingüistica;Es esdrújula: siempre lleva tilde. La diéresis indica que la u suena.
+desagüe|desague;La diéresis indica que la u suena: de-SA-güe.`,
+  jun: `a través|através|a travez
+o sea|osea
+a veces|aveces
+de repente|derrepente|derepente
+sin embargo|sinembargo
+a gusto|agusto
+en serio|enserio
+de acuerdo|deacuerdo
+a lo mejor|alomejor
+a menudo|amenudo
+en medio|enmedio
+por supuesto|porsupuesto
+contrarreloj|contrareloj
+infrarrojo|infrarojo
+vicerrector|vicerector
+autorretrato|autoretrato
+exministro|ex-ministro
+hazmerreír|hazmereír|hazmerreir`,
+  otr: `prever|preveer|preber;Se conjuga como ver: prevé, previó, previendo.
+meteorología|metereología|meteología
+infligir|inflingir;Infligir es causar un daño; infringir, incumplir una norma.
+infringir|infrigir|inflinjir
+eructar|eruptar
+aeropuerto|aereopuerto|areopuerto
+aerosol|areosol|aereosol
+madrastra|madrasta
+esparadrapo|esparatrapo
+dentífrico|dentrífico
+espurio|espúreo
+antediluviano|antidiluviano;Ante- significa «antes de»: anterior al diluvio.
+superstición|supertición
+prerrogativa|prerogativa|perrogativa
+alrededor|alrrededor|alredor
+enredar|enrredar;Tras n, l y s la r suena fuerte y se escribe sencilla.
+honradez|honrradez
+perenne|perene
+insomnio|insonnio|imsomnio
+innovar|inovar
+circunspecto|circumspecto
+diabetes|diabetis
+obstruir|ostruir|obstruír
+croqueta|cocreta|clocreta`,
+};
+
+const FRASES = [
+  ["porq", "No sé ___ llegó tan tarde.", "por qué|porque|porqué", "Es una pregunta indirecta: por qué, separado y con tilde."],
+  ["porq", "No vino ___ estaba de guardia.", "porque|por qué|porqué", "Introduce la causa: porque, junto y sin tilde."],
+  ["porq", "Nadie entiende el ___ de su decisión.", "porqué|porque|por qué", "Con artículo delante es un nombre: el porqué."],
+  ["porq", "Esa es la razón ___ renunció.", "por que|porqué|por qué", "Equivale a «por la que»: por que, separado y sin tilde."],
+  ["porq", "¿___ no me has llamado?", "Por qué|Porque|Porqué", "En una pregunta directa: por qué."],
+  ["sino", "No estudia por obligación, ___ por gusto.", "sino|si no", "Corrige lo que se acaba de negar: sino."],
+  ["sino", "___ estudias, no aprobarás.", "Si no|Sino", "Es una condición: si (tú) no estudias."],
+  ["sino", "No solo lo vio, ___ lo saludó.", "sino que|si no que|sino", "Ante un verbo conjugado se usa sino que."],
+  ["sino", "Date prisa; ___, perderás el tren.", "si no|sino", "Equivale a «si no te das prisa»."],
+  ["hab", "___ muchas personas en la cola.", "Había|Habían|Habian", "Haber, cuando indica existencia, va en singular."],
+  ["hab", "Mañana ___ varias pruebas físicas.", "habrá|habrán", "Haber, cuando indica existencia, va en singular."],
+  ["hab", "Siempre ___ habido problemas.", "ha|han", "Haber, cuando indica existencia, va en singular."],
+  ["hab", "___ dos años que no lo veo.", "Hace|Hacen", "Hacer con expresiones de tiempo va en singular."],
+  ["que", "Estoy seguro ___ vendrá.", "de que|que", "Se está seguro de eso: de que."],
+  ["que", "Pienso ___ tienes razón.", "que|de que", "Se piensa eso, no «de eso»: que."],
+  ["que", "Me alegro ___ hayas aprobado.", "de que|que", "Uno se alegra de eso: de que."],
+  ["que", "Me di cuenta ___ faltaba un folio.", "de que|que", "Darse cuenta de algo: de que."],
+  ["que", "Es posible ___ llueva.", "que|de que", "«Eso es posible»: que, sin de."],
+  ["que", "El hecho ___ llegues tarde no ayuda.", "de que|que", "Lo normativo es «el hecho de que»."],
+  ["homo", "Tiene que ___ salido ya.", "haber|a ver|haver", "Es el verbo haber en infinitivo."],
+  ["homo", "Vamos ___ qué pasa.", "a ver|haber|haver", "Equivale a «vamos a mirar»: a ver."],
+  ["homo", "Ojalá ___ sitio.", "haya|halla|aya", "Haya es del verbo haber."],
+  ["homo", "El refugio se ___ junto a la frontera.", "halla|haya|aya", "Halla es del verbo hallar, encontrarse."],
+  ["homo", "___ está la comisaría.", "Ahí|Hay|Ay", "Señala un lugar: ahí."],
+  ["homo", "Te he ___ de menos.", "echado|hechado", "Echar va siempre sin h."],
+  ["homo", "Ya he ___ los deberes.", "hecho|echo", "Hecho, de hacer, lleva h."],
+  ["homo", "Volvió ___ llamar.", "a|ha|ah", "Es la preposición a."],
+  ["homo", "No me ___ dicho la verdad.", "ha|a|ah", "Es el verbo haber: ha dicho."],
+  ["dia", "A ___ me gusta el café.", "mí|mi", "Mí, pronombre, lleva tilde. Mi, de posesión, no."],
+  ["dia", "De ese tema no ___ nada.", "sé|se", "Sé, del verbo saber, lleva tilde."],
+  ["dia", "Quiero que me ___ una respuesta.", "dé|de", "Dé, del verbo dar, lleva tilde."],
+  ["dia", "___ no ha llegado el tren.", "Aún|Aun", "Se puede cambiar por todavía: aún."],
+  ["dia", "___ cansado, siguió corriendo.", "Aun|Aún", "Se puede cambiar por incluso: aun."],
+  ["dia", "Lo intentó, ___ no lo consiguió.", "mas|más", "Se puede cambiar por pero: mas."],
+  ["dia", "Dime ___ quieres.", "qué|que", "Es una pregunta indirecta: qué."],
+  ["dia", "¿Y ___, qué opinas?", "tú|tu", "Tú, pronombre, lleva tilde. Tu, de posesión, no."],
+  ["ver", "Si ___ tiempo, iría contigo.", "tuviera|tendría", "Tras el «si» de condición no va el condicional."],
+  ["ver", "Si lo ___ sabido, habría ido.", "hubiera|habría", "Tras el «si» de condición no va el condicional."],
+  ["ver", "¡Chicos, ___, que llegamos tarde!", "corred|correr", "La orden a vosotros acaba en -d: corred."],
+  ["ver", "Ayer ___ diez kilómetros.", "anduve|andé", "El pasado de andar es anduve."],
+  ["ver", "La maleta no ___ en el maletero.", "cupo|cabió", "El pasado de caber es cupo."],
+  ["ver", "Los agentes ___ la documentación.", "trajeron|trajieron|trageron", "Traer hace trajeron, sin i."],
+  ["ver", "Los testigos ___ la verdad.", "dijeron|dijieron|digeron", "Decir hace dijeron, sin i."],
+  ["ver", "Ayer ___ yo todo el viaje.", "conduje|conducí", "Los verbos en -ducir hacen -duje."],
+  ["ver", "La respuesta no me ___.", "satisfizo|satisfació", "Satisfacer se conjuga como hacer: satisfizo."],
+  ["ver", "Nadie ___ el accidente.", "previó|preveyó", "Prever se conjuga como ver: previó."],
+  ["ver", "Es obligatorio: los aspirantes ___ el DNI.", "deben llevar|deben de llevar", "Deber de indica suposición; la obligación es deber, sin de."],
+  ["con", "El agua estaba muy ___.", "fría|frío", "Agua es femenina aunque lleve «el»."],
+  ["con", "Trabajan en ___ área.", "la misma|el mismo", "Área es femenina. «El» solo va si está justo delante."],
+  ["con", "___ pisos en el centro.", "Se alquilan|Se alquila", "Concuerda con pisos: los pisos son alquilados."],
+  ["con", "Se ___ a los heridos en el acto.", "atendió|atendieron", "Con «a» de persona es impersonal y va en singular."],
+  ["con", "El vecino ___ coche robaron puso una denuncia.", "cuyo|que su", "La posesión se expresa con cuyo, no con «que su»."],
+  ["con", "___ dije a mis padres que vendría.", "Les|Le", "Concuerda con mis padres: les."],
+  ["con", "A María ___ regalaron un libro.", "le|la", "Es complemento indirecto: le, también en femenino."],
+  ["con", "Siéntate detrás ___.", "de mí|mío", "Con adverbios como detrás o delante: de mí."],
+  ["con", "___ más estudio, mejor me sale.", "Cuanto|Contra", "«Contra más» es un vulgarismo."],
+  ["con", "Quedó en el ___ puesto, el 12.º.", "duodécimo|doceavo", "Doceavo es una parte de doce, no un orden."],
+  ["pun", "¿Qué frase está bien puntuada?", "Los aspirantes de la segunda tanda llegaron tarde.|Los aspirantes de la segunda tanda, llegaron tarde.", "No se pone coma entre el sujeto y el verbo."],
+  ["pun", "¿Qué saludo está bien puntuado?", "Buenos días, señora Ruiz.|Buenos días señora Ruiz.", "La persona a la que hablas va separada por coma."],
+  ["pun", "El examen es en ___.", "enero|Enero", "Los meses van en minúscula."],
+  ["pun", "Tiene un nivel alto de ___.", "inglés|Inglés|ingles", "Los idiomas van en minúscula."],
+];
+
+// Preguntas añadidas el 2026-12-28. Mismo formato; el número final es la posición en NOTAS.
+const NOTAS = ["Al unir un prefijo o una palabra que acaba en vocal, la r se dobla.",
+"Delante de p y b se escribe m.",
+"Delante de v se escribe n.",
+"Detrás de n, l y s la r suena fuerte y se escribe sencilla.",
+"Las que empiezan por hemo- llevan h.",
+"Se escribe h delante de los diptongos ue, ie, ia y ui al empezar palabra.",
+"Las que empiezan por hidro- llevan h.",
+"Las que empiezan por hemi- llevan h.",
+"Las que empiezan por hipo- llevan h.",
+"Las que empiezan por hiper- llevan h.",
+"Las que empiezan por hum- más vocal llevan h.",
+"Las que empiezan por homo- llevan h.",
+"Las que empiezan por hect- llevan h.",
+"Las que empiezan por hexa- llevan h.",
+"Las que empiezan por hetero- llevan h.",
+"Las acabadas en -illo e -illa van con ll.",
+"Detrás de ad-, dis- y sub- se escribe y.",
+"La sílaba -yec- va con y.",
+"Se escribe ex- delante de -pr.",
+"El prefijo extra- va con x.",
+"Toda palabra en -aje va con j.",
+"Las acabadas en -logía y -lógico van con g.",
+"Las acabadas en -jero, -jera y -jería van con j.",
+"Las acabadas en -gente y -gencia van con g.",
+"Los verbos en -ger y -gir van con g, salvo tejer y crujir.",
+"Geo-, de «tierra», va con g.",
+"Las acabadas en -gión, -gioso y -gional van con g.",
+"Las acabadas en -tivo y -sivo van con v.",
+"Las acabadas en -bilidad van con b, salvo movilidad y civilidad.",
+"Detrás de d y b se escribe v.",
+"Bio-, de «vida», va con b.",
+"Las acabadas en -ancia y -encia van con c, salvo ansia y hortensia.",
+"Es esdrújula: siempre lleva tilde.",
+"Es llana y acaba en r: lleva tilde.",
+"Es aguda y acaba en n: lleva tilde.",
+"Es llana y acaba en z: lleva tilde.",
+"Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.",
+"Es aguda y acaba en s: lleva tilde.",
+"Los adverbios en -mente conservan la tilde del adjetivo.",
+"Es llana y acaba en l: lleva tilde.",
+"Es llana y acaba en x: lleva tilde.",
+"Es aguda y acaba en vocal: lleva tilde.",
+"Es llana y acaba en m: lleva tilde.",
+"Es un hiato: la u con fuerza junto a otra vocal siempre lleva tilde.",
+"Es llana y acaba en vocal: no lleva tilde.",
+"Las vocales i y u juntas forman siempre diptongo: no hay hiato que marcar.",
+"Es llana y acaba en d: lleva tilde.",
+"Los meses van en minúscula.",
+"Haber, cuando indica que algo existe, va siempre en singular.",
+"Es una pregunta indirecta: por qué, separado y con tilde.",
+"Es el verbo haber en infinitivo.",
+"Ante un verbo conjugado se usa sino que.",
+"Sobre todo, «especialmente», va separado. Un sobretodo es un abrigo.",
+"Pruébalo con «eso»: «me dijo eso», no «de eso». Por eso, que.",
+"La forma de tú en este pasado nunca acaba en -s.",
+"Más, de cantidad, lleva tilde. Mas equivale a pero.",
+"«Contra más» y «contra menos» son vulgarismos: cuanto.",
+"Los gentilicios van en minúscula.",
+"Introduce la causa: porque, junto y sin tilde.",
+"Halla es del verbo hallar: se encuentra.",
+"Es una condición: si (tú) no lo haces. Va separado.",
+"Así que se escribe siempre separado.",
+"Pruébalo con «eso»: «pienso eso», no «de eso». Por eso, que.",
+"Su participio es irregular.",
+"No pregunta: indica el momento. Va sin tilde.",
+"Hacha es femenina aunque lleve «el» delante.",
+"Los idiomas van en minúscula.",
+"Con haber de existencia, el verbo que lo acompaña también va en singular.",
+"En una pregunta directa: por qué, separado y con tilde.",
+"Es del verbo echar, que va siempre sin h.",
+"Corrige lo que se acaba de negar: sino, junto.",
+"Equivale a «además»: también, junto.",
+"Pruébalo con «eso»: «me contaron eso», no «de eso». Por eso, que.",
+"Prever se conjuga como ver: viendo, previendo.",
+"Es una pregunta indirecta: dónde, con tilde.",
+"El verbo concuerda con lo que se ofrece o se busca: va en plural.",
+"Es el verbo haber y acompaña a un participio: ha.",
+"Por tanto se escribe separado.",
+"Pruébalo con «eso»: «me enteré de eso». Por eso, de que.",
+"Los verbos en -ducir hacen el pasado en -duje: deduje, dedujo, dedujeron.",
+"Mí, pronombre, lleva tilde. Mi, de posesión, no.",
+"Anuncia a varias personas: les, en plural.",
+"Con artículo delante es un nombre: el porqué.",
+"Indica cantidad: tan poco, separado.",
+"Dé, del verbo dar, lleva tilde. De, preposición, no.",
+"Haya es del verbo haber.",
+"Pruébalo con «eso»: «creo eso», no «de eso». Por eso, que.",
+"Con os, la orden pierde la -d: sentaos, daos, poneos.",
+"Él, pronombre, lleva tilde. El, artículo, no.",
+"Es complemento indirecto: le, también en femenino.",
+"Hacer con expresiones de tiempo va siempre en singular.",
+"Hecho, de hacer, lleva h.",
+"En torno a, «alrededor de», va separado. El entorno es el ambiente.",
+"Pruébalo con «eso»: «me di cuenta de eso». Por eso, de que.",
+"Tú, pronombre, lleva tilde. Tu, de posesión, no.",
+"Tuvo es del verbo tener.",
+"Niega como «también no»: tampoco, junto.",
+"Pruébalo con «eso»: «supongo eso», no «de eso». Por eso, que.",
+"Tras el «si» de condición no va el condicional.",
+"Se puede cambiar por incluso: aun, sin tilde.",
+"Los verbos en -ducir hacen el pasado en -duje: traduje, tradujo, tradujeron.",
+"Sí, afirmación o pronombre, lleva tilde. Si, condición, no.",
+"Señala un lugar: ahí.",
+"Aparte, «además» o «por separado», va junto.",
+"Pruébalo con «eso»: «me acuerdo de eso». Por eso, de que.",
+"Es una pregunta indirecta: cómo, con tilde.",
+"Es del verbo haber: hay algo.",
+"Desde que se escribe siempre separado.",
+"La orden a vosotros acaba en -d, no en -r.",
+"Hambre es femenina: mucha hambre.",
+"Nunca se pone coma entre el sujeto y el verbo.",
+"Equivale a «a mirar»: a ver, separado.",
+"Pruébalo con «eso»: «estoy seguro de eso». Por eso, de que.",
+"Con «a» delante de personas es impersonal: va en singular.",
+"Los días de la semana van en minúscula.",
+"Compara cómo se hace algo: tan bien, separado.",
+"Pruébalo con «eso»: «estoy convencida de eso». Por eso, de que.",
+"El pasado de andar es irregular: anduve, anduvo.",
+"Es una pregunta indirecta: cuándo, con tilde.",
+"Águila es femenina aunque lleve «el» delante.",
+"Los verbos en -ducir hacen el pasado en -duje: introduje, introdujo, introdujeron.",
+"Se puede cambiar por todavía: aún, con tilde.",
+"Equivale a «por el que»: por que, separado y sin tilde.",
+"Una valla es un cartel grande o una cerca.",
+"Se puede cambiar por pero: mas, sin tilde.",
+"La persona a la que hablas va siempre entre comas.",
+"Es la preposición a, sin h.",
+"Aula es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta aula.",
+"Si, de condición o duda, va sin tilde. Sí afirma.",
+"Con adverbios como cerca se usa de: cerca de mí.",
+"Los verbos en -ducir hacen el pasado en -duje: produje, produjo, produjeron.",
+"Ala es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta ala.",
+"El pasado de andar es irregular: anduvieron.",
+"Con adverbios como detrás se usa de: detrás de mí.",
+"Las estaciones del año van en minúscula.",
+"Es el gerundio de ir: yendo.",
+"El pasado de caber es irregular: cupo, cupieron.",
+"Pruébalo con «eso»: «he oído eso», no «de eso». Por eso, que.",
+"Los verbos en -ducir hacen el pasado en -duje: conduje, condujo, condujeron.",
+"Es una pregunta indirecta: quién, con tilde.",
+"Tras la j desaparece la i: -jeron, no -jieron.",
+"Arma es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta arma.",
+"Los verbos en -ducir hacen el pasado en -duje: seduje, sedujo, sedujeron.",
+"Es una pregunta o exclamación, aunque sea indirecta: qué.",
+"Té, la bebida, lleva tilde. Te, pronombre, no.",
+"Sé, del verbo saber, lleva tilde. Se, pronombre, no.",
+"Con adverbios como encima se usa de: encima de mí.",
+"Echar va siempre sin h.",
+"Pruébalo con «eso»: «me olvidé de eso». Por eso, de que.",
+"Con adverbios como lejos se usa de: lejos de mí.",
+"Tu, de posesión, va sin tilde. Tú, pronombre, la lleva.",
+"Ancla es femenina aunque lleve «el» delante.",
+"No pregunta: se refiere a un lugar ya nombrado. Va sin tilde.",
+"Área es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta área.",
+"Mi, de posesión, va sin tilde. Mí, pronombre, la lleva.",
+"Área es femenina aunque lleve «el» delante.",
+"Se, pronombre, va sin tilde. Sé, del verbo saber, la lleva.",
+"Hacha es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta hacha.",
+"Cayó es de caer; calló, de callar.",
+"Aula es femenina aunque lleve «el» delante.",
+"Satisfacer se conjuga como hacer: haría, satisfaría.",
+"Acta es femenina aunque lleve «el» delante.",
+"Revelar es descubrir; rebelarse, sublevarse.",
+"Agua es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta agua.",
+"Una valla es una cerca.",
+"El presente de caber es quepo.",
+"Ala es femenina aunque lleve «el» delante.",
+"Los verbos en -ducir hacen el pasado en -duje: reduje, redujo, redujeron.",
+"De quepo sale quepa.",
+"Acta es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta acta.",
+"Una baya es un fruto carnoso.",
+"Con adverbios como enfrente se usa de: enfrente de mí.",
+"Un tubo es un conducto.",
+"No pregunta: compara o introduce una causa. Va sin tilde.",
+"Arma es femenina aunque lleve «el» delante.",
+"Con adverbios como delante se usa de: delante de mí.",
+"De anduve sale anduviera.",
+"Prever se conjuga como ver: ve, prevé.",
+"Erguir hace yergue.",
+"Águila es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta águila.",
+"Rebelarse es sublevarse; revelar, descubrir.",
+"Ancla es femenina. Solo cambian «el» y «un»; con los demás va en femenino: esta ancla.",
+"Agua es femenina aunque lleve «el» delante.",
+"Calló es de callar; cayó, de caer.",
+"Maldecir hace el pasado como decir: maldijo.",
+"La exclamación se escribe vaya.",
+"Contradecir se conjuga como decir: contradijo.",
+"Satisfacer se conjuga como hacer: hecho, satisfecho.",
+"Es del verbo ir: vaya."];
+const PALABRAS_2 = {
+  jun: `extrarradio|extraradio;0
+birria|biria;0
+birrete|birete;0
+birra|bira;0
+pelirrojo|pelirojo;0
+guardarropa|guardaropa;0
+contrarrestar|contrarestar;0`,
+  mnr: `umbilical|unbilical;1
+impune|inpune;1
+zumbido|zunbido;1
+invocar|imvocar;2
+convicto|comvicto;2
+importancia|inportancia;1
+embrión|enbrión;1
+empece|enpece;1
+combatir|conbatir;1
+contemplación|contenplación;1
+ámbar|ánbar;1
+impugnación|inpugnación;1
+envoltura|emvoltura;2
+imperfecto|inperfecto;1
+trompa|tronpa;1
+compañero|conpañero;1
+envenenamiento|emvenenamiento;2
+emblemático|enblemático;1
+impronta|inpronta;1
+inverso|imverso;2
+honrado|honrrado;3
+hambriento|hanbriento;1
+desempleado|desenpleado;1
+empero|enpero;1
+comprimido|conprimido;1
+sonrisa|sonrrisa;3
+impresionar|inpresionar;1
+bombero|bonbero;1
+compás|conpás;1
+comprar|conprar;1
+medioambiente|medioanbiente;1
+campiña|canpiña;1
+sombría|sonbría;1
+compendio|conpendio;1
+gamboa|ganboa;1
+empaque|enpaque;1
+simple|sinple;1
+compadre|conpadre;1
+sonriente|sonrriente;3
+envase|emvase;2
+ímpetu|ínpetu;1
+simposio|sinposio;1
+campera|canpera;1
+pasatiempo|pasatienpo;1
+imperante|inperante;1
+pompa|ponpa;1
+mambo|manbo;1
+limbo|linbo;1
+enrollado|enrrollado;3
+rambla|ranbla;1
+bombardear|bonbardear;1
+corromper|corronper;1
+ambulante|anbulante;1
+campo|canpo;1
+complacer|conplacer;1
+caramba|caranba;1
+comprensivo|conprensivo;1
+ambiguo|anbiguo;1
+preámbulo|preánbulo;1
+mampostería|manpostería;1
+simplicidad|sinplicidad;1
+miembro|mienbro;1
+tumbar|tunbar;1
+inversionista|imversionista;2
+empujón|enpujón;1
+ambigüedad|anbigüedad;1
+impactar|inpactar;1
+envueltas|emvueltas;2
+ensamble|ensanble;1
+inalámbrico|inalánbrico;1
+envejecer|emvejecer;2
+impedido|inpedido;1
+compacto|conpacto;1
+implicar|inplicar;1
+involucrar|imvolucrar;2
+tempestad|tenpestad;1
+invasor|imvasor;2
+tampoco|tanpoco;1
+compraventa|conpraventa;1
+invicto|imvicto;2
+hambruna|hanbruna;1
+embarazada|enbarazada;1
+enjambre|enjanbre;1
+bambú|banbú;1
+empobrecimiento|enpobrecimiento;1
+simpatizante|sinpatizante;1
+hampa|hanpa;1
+comparsa|conparsa;1
+acampar|acanpar;1
+servidumbre|servidunbre;1
+membresía|menbresía;1
+impulsivo|inpulsivo;1
+pampa|panpa;1
+simbolismo|sinbolismo;1
+embudo|enbudo;1`,
+  h: `hernia|ernia
+haberle|aberle
+hemoglobina|emoglobina;4
+ofrenda|hofrenda
+huerto|uerto;5
+dehesa|deesa
+hablante|ablante
+ostentar|hostentar
+hueca|ueca;5
+horror|orror
+nihilista|niilista
+hidrológico|idrológico;6
+hacendado|acendado
+quehacer|queacer
+hospicio|ospicio
+hemiciclo|emiciclo;7
+hipopótamo|ipopótamo;8
+habías|abías
+hamaca|amaca
+hospedaje|ospedaje
+idóneo|hidóneo
+hundir|undir
+hepática|epática
+hegemónico|egemónico
+habrá|abrá
+ortiga|hortiga
+rehacer|reacer
+alcohólico|alcoólico
+deshacer|desacer
+exagerar|exhagerar
+aleta|haleta
+olfato|holfato
+adhesivo|adesivo
+exorcismo|exhorcismo
+holograma|olograma
+haberlas|aberlas
+inhalación|inalación
+hastío|astío
+hazte|azte
+hermosura|ermosura
+habremos|abremos
+horrendo|orrendo
+huela|uela;5
+hojalata|ojalata
+hiperactividad|iperactividad;9
+horroroso|orroroso
+habilidad|abilidad
+heroína|eroína
+existencial|exhistencial
+hundimiento|undimiento
+hachís|achís
+ornamento|hornamento
+huele|uele;5
+hipódromo|ipódromo
+humanismo|umanismo;10
+humeante|umeante;10
+híbrido|íbrido
+hermano|ermano
+rehén|reén
+harto|arto
+hayamos|ayamos
+hoguera|oguera
+hemeroteca|emeroteca
+exaltar|exhaltar
+habla|abla
+exuberancia|exhuberancia
+hidrógeno|idrógeno
+ombligo|hombligo
+hurgar|urgar
+honorífico|onorífico
+huevo|uevo;5
+hazle|azle
+alcohol|alcool
+hereditario|ereditario
+historiografía|istoriografía
+ubicar|hubicar
+hostigamiento|ostigamiento
+habidos|abidos
+ahogamiento|aogamiento
+homólogo|omólogo
+huérfano|uérfano
+hayan|ayan
+horrible|orrible
+honrar|onrar
+humorístico|umorístico;10
+abolir|habolir
+horóscopo|oróscopo
+hábil|ábil
+ahondar|aondar
+hangar|angar
+ahogar|aogar
+hincha|incha
+enhorabuena|enorabuena
+homosexualidad|omosexualidad;11
+homónimo|omónimo
+hidra|idra
+hipócrita|ipócrita
+herradura|erradura
+humor|umor;10
+homicidio|omicidio
+hayáis|ayáis
+úlcera|húlcera
+hongo|ongo
+hambre|ambre
+emigrar|hemigrar
+herrera|errera
+hondo|ondo
+hiriente|iriente
+habernos|abernos
+hostelería|ostelería
+examinando|exhaminando
+higuera|iguera
+ermita|hermita
+hechicero|echicero
+horda|orda
+hormiguero|ormiguero
+hormiga|ormiga
+umbral|humbral
+humilde|umilde;10
+hermenéutica|ermenéutica
+háganse|áganse
+oruga|horuga
+exhibición|exibición
+harina|arina
+homogeneidad|omogeneidad;11
+histeria|isteria
+hormona|ormona
+ortografía|hortografía
+hallar|allar
+hermanito|ermanito
+arpón|harpón
+ébano|hébano
+honesto|onesto
+humillante|umillante;10
+hotel|otel
+hurtadillas|urtadillas
+exhausto|exausto
+izar|hizar
+iglú|higlú
+hematoma|ematoma
+inhibición|inibición
+bohemia|boemia
+heredar|eredar
+hectárea|ectárea;12
+hormonal|ormonal
+hexagonal|exagonal;13
+vehemencia|veemencia
+hedor|edor
+habanero|abanero
+hiperinflación|iperinflación;9
+homofobia|omofobia;11
+erradicar|herradicar
+hágalo|ágalo
+hipotético|ipotético;8
+haitiano|aitiano
+exento|exhento
+halcón|alcón
+heterosexual|eterosexual;14
+hebra|ebra
+aprehensión|apreensión
+hubiesen|ubiesen
+horticultura|orticultura
+ahuyentar|auyentar
+usurpar|husurpar
+heroísmo|eroísmo
+cohete|coete
+ahorcado|aorcado
+húmeda|úmeda
+hijito|ijito
+orquesta|horquesta
+honor|onor
+exaltación|exhaltación
+herencia|erencia
+hipertensión|ipertensión;9
+prohibido|proibido
+calahorra|calaorra
+haced|aced
+herida|erida
+náhuatl|náuatl
+óvalo|hóvalo
+hospital|ospital
+hilarante|ilarante
+copyright|copyrigt
+elogio|helogio
+heraldo|eraldo
+hocico|ocico
+hidráulico|idráulico
+hipnosis|ipnosis
+habitable|abitable
+homenajear|omenajear
+homeopatía|omeopatía
+hubiese|ubiese
+exótico|exhótico
+cohesión|coesión
+húngaro|úngaro
+humus|umus;10
+bahía|baía
+ileso|hileso
+hechizo|echizo
+ahogo|aogo
+erizo|herizo
+hostilidad|ostilidad
+inundar|hinundar
+herejía|erejía
+hombro|ombro
+erosión|herosión
+humana|umana;10
+ahumado|aumado
+hacinamiento|acinamiento
+hinchado|inchado
+hispánica|ispánica
+huelo|uelo;5
+hiena|iena;5
+hondureño|ondureño
+exención|exhención
+heredado|eredado
+helado|elado
+habré|abré
+harén|arén
+hubieran|ubieran
+hurto|urto
+opaco|hopaco
+hebreo|ebreo
+hisopo|isopo
+heráldica|eráldica
+honorario|onorario
+habiéndose|abiéndose
+humildad|umildad;10
+hindú|indú
+hágase|ágase`,
+  lly: `ebullición|ebuyición
+silla|siya;15
+morcilla|morciya;15
+epopeya|epopella
+montilla|montiya;15
+morillo|moriyo;15
+llano|yano
+villa|viya;15
+creyente|crellente
+llega|yega
+llamativo|yamativo
+ayudar|alludar
+llorón|yorón
+canalla|canaya
+joyero|jollero
+batallón|batayón
+fuelle|fueye
+pollito|poyito
+paraguaya|paragualla
+conyugal|conllugal
+papagayo|papagallo
+tornillo|torniyo;15
+patrullero|patruyero
+desayunar|desallunar
+concluyente|conclullente
+callejón|cayejón
+casillero|casiyero
+mejilla|mejiya;15
+vainilla|vainiya;15
+mayordomo|mallordomo
+arcilla|arciya;15
+pillar|piyar
+lleno|yeno
+ensayista|ensallista
+bachiller|bachiyer
+coyote|collote
+billón|biyón
+mella|meya
+yendo|llendo
+ballesta|bayesta
+murmullo|murmuyo
+fallido|fayido
+llama|yama
+adyacente|adllacente;16
+sevillano|seviyano
+martillo|martiyo;15
+ayuno|alluno
+ballena|bayena
+payaso|pallaso
+yelmo|llelmo
+llover|yover
+yanqui|llanqui
+yerno|llerno
+meollo|meoyo
+pollera|poyera
+comillas|comiyas
+anteayer|antealler
+atropellado|atropeyado
+medallista|medayista
+tallado|tayado
+astillero|astiyero
+doncella|donceya
+muralla|muraya
+brillantez|briyantez
+mallorquín|mayorquín
+paella|paeya
+mayúscula|mallúscula
+amarillento|amariyento
+destornillador|destorniyador
+milla|miya;15
+desarrollador|desarroyador
+cosquillas|cosquiyas
+artillero|artiyero
+coyuntura|colluntura
+cremallera|cremayera
+rayón|rallón
+vajilla|vajiya;15
+acallar|acayar
+excluyente|exclullente
+gallinero|gayinero
+trillo|triyo;15
+polilla|poliya;15
+quilla|quiya;15
+sellar|seyar
+chinchilla|chinchiya;15
+atrayente|atrallente
+ladilla|ladiya;15
+valle|vaye
+cabelludo|cabeyudo
+hollín|hoyín
+ardilla|ardiya;15
+tallo|tayo
+camarilla|camariya;15
+campanilla|campaniya;15
+llave|yave
+mascarilla|mascariya;15
+yugoslavo|llugoslavo
+capellán|capeyán
+mogollón|mogoyón
+atalaya|atalalla
+chillar|chiyar
+troyano|trollano
+collado|coyado
+follaje|foyaje
+contribuyente|contribullente
+papaya|papalla
+barbilla|barbiya;15
+humillar|humiyar
+rastrillo|rastriyo;15
+detallar|detayar
+ventanilla|ventaniya;15
+subrayado|subrallado
+talle|taye
+camilla|camiya;15
+orilla|oriya;15
+mayorista|mallorista
+planilla|planiya;15
+guerrillero|guerriyero
+inyectar|inllectar;17
+torbellino|torbeyino
+lacayo|lacallo
+calle|caye
+multimillonario|multimiyonario
+sobrellevar|sobreyevar
+cuchilla|cuchiya;15
+malayo|malallo
+rodillo|rodiyo;15
+hallada|hayada
+gallito|gayito
+pacotilla|pacotiya;15
+oyente|ollente
+semilla|semiya;15
+sello|seyo
+caudillo|caudiyo;15
+váyanse|vállanse
+proyector|prollector;17
+membrillo|membriyo;15
+bulla|buya
+payasada|pallasada
+alcantarilla|alcantariya;15
+yogur|llogur
+fallo|fayo
+caballito|cabayito
+allanar|ayanar
+criollo|crioyo
+chollo|choyo
+embellecer|embeyecer
+allanamiento|ayanamiento
+pellejo|peyejo
+capullo|capuyo
+lluvioso|yuvioso
+galleta|gayeta
+hebilla|hebiya;15
+yegua|llegua
+ampolla|ampoya
+destello|desteyo
+llena|yena
+camello|cameyo
+apoyar|apollar
+llamarada|yamarada
+billar|biyar
+bayoneta|balloneta
+servilleta|serviyeta
+semillero|semiyero
+pillo|piyo;15
+colmillo|colmiyo;15
+cancillería|canciyería
+lleva|yeva
+váyase|vállase
+grillo|griyo;15
+portillo|portiyo;15
+llovido|yovido
+mayorazgo|mallorazgo
+gatillo|gatiyo;15
+estrellado|estreyado`,
+  xs: `esclerosis|exclerosis
+extremista|estremista
+explosivo|esplosivo
+espontaneidad|expontaneidad
+escribano|excribano
+laxante|lasante
+galaxia|galasia
+esquí|exquí
+escueto|excueto
+estuario|extuario
+espiral|expiral
+estenosis|extenosis
+toxicidad|tosicidad
+espiritualidad|expiritualidad
+estamento|extamento
+oxidación|osidación
+escogida|excogida
+estereotipo|extereotipo
+escalafón|excalafón
+estafar|extafar
+estabilizar|extabilizar
+esférica|exférica
+externado|esternado
+exceder|esceder
+expuesto|espuesto
+escatimar|excatimar
+preexistente|preesistente
+escalón|excalón
+estrellada|extrellada
+estupor|extupor
+espejismo|expejismo
+estuviesen|extuviesen
+taxista|tasista
+estreñimiento|extreñimiento
+estante|extante
+estaríamos|extaríamos
+boxeador|boseador
+esponjoso|exponjoso
+experta|esperta
+escarlata|excarlata
+espinal|expinal
+excitación|escitación
+explicar|esplicar
+escondite|excondite
+sintaxis|sintasis
+escarabajo|excarabajo
+escaño|excaño
+anexión|anesión
+escocés|excocés
+excluir|escluir
+excursión|escursión
+esguince|exguince
+expresivo|espresivo;18
+estéril|extéril
+estruendo|extruendo
+esforzado|exforzado
+aproximado|aprosimado
+sexto|sesto
+estigma|extigma
+estudioso|extudioso
+escrúpulo|excrúpulo
+espuma|expuma
+reflexiva|reflesiva
+extraño|estraño;19
+estarse|extarse
+estropear|extropear
+expropiación|espropiación;18
+plexo|pleso
+extranjería|estranjería;19
+estafador|extafador
+estructura|extructura
+estimulante|extimulante
+estaca|extaca
+expulsión|espulsión
+escenografía|excenografía
+léxico|lésico
+intoxicación|intosicación
+extrajudicial|estrajudicial;19
+sexista|sesista
+toxina|tosina
+exportador|esportador
+sexenio|sesenio
+excelente|escelente
+estepa|extepa
+expreso|espreso;18
+dióxido|diósido
+estornudo|extornudo
+esquivar|exquivar
+expiación|espiación
+estrofa|extrofa
+exclamación|esclamación
+estatismo|extatismo
+flexión|flesión
+esclarecer|exclarecer
+estallar|extallar
+excepción|escepción
+estufa|extufa
+escultor|excultor
+escanear|excanear
+escolta|excolta
+éxtasis|éstasis
+espaciosa|expaciosa
+estad|extad
+estopa|extopa
+especular|expecular
+escarnio|excarnio
+estiramiento|extiramiento
+estaréis|extaréis
+estilista|extilista
+estampa|extampa
+estrenar|extrenar
+extradición|estradición;19
+espolón|expolón
+estomacal|extomacal
+luxación|lusación
+extorsión|estorsión
+estela|extela
+excepto|escepto
+máxime|másime
+espantar|expantar
+estoicismo|extoicismo
+crucifixión|crucifisión
+extraterrestre|estraterrestre;19
+axial|asial
+esponja|exponja
+textual|testual
+escisión|excisión
+exponer|esponer
+éxodo|ésodo
+exclusiva|esclusiva
+óxido|ósido
+estatura|extatura
+esternón|externón
+expiatorio|espiatorio
+esparcimiento|exparcimiento
+exquisito|esquisito
+explorador|esplorador
+expensas|espensas
+maxilar|masilar
+anexo|aneso
+estadista|extadista
+estaño|extaño
+estiércol|extiércol
+estético|extético
+esperanto|experanto
+estimar|extimar
+proximal|prosimal
+anorexia|anoresia
+extremo|estremo
+flexibilidad|flesibilidad
+estresante|extresante
+axioma|asioma
+escudero|excudero
+coexistir|coesistir
+explotar|esplotar
+complexión|complesión
+textil|testil
+extinto|estinto
+extirpar|estirpar
+estabais|extabais
+extrañar|estrañar;19
+estimación|extimación
+espadachín|expadachín
+esqueleto|exqueleto
+estate|extate
+espinaca|expinaca
+tóxico|tósico
+auxiliar|ausiliar
+estirar|extirar
+taxímetro|tasímetro
+escupir|excupir
+escrutinio|excrutinio
+proxeneta|proseneta
+excéntrico|escéntrico
+extraoficial|estraoficial;19
+estorbar|extorbar
+especificar|expecificar
+espinoso|expinoso
+estival|extival
+esgrima|exgrima
+escote|excote
+excedente|escedente
+estafeta|extafeta
+escopeta|excopeta
+estacada|extacada
+estrechar|extrechar
+expectación|espectación
+ortodoxia|ortodosia
+asfixiante|asfisiante
+estorbo|extorbo
+escalofriante|excalofriante
+escáner|excáner
+esquizofrenia|exquizofrenia
+experiencia|esperiencia
+hidróxido|hidrósido
+extravagancia|estravagancia;19
+estancada|extancada
+esquiador|exquiador
+estantería|extantería
+estacional|extacional
+espiga|expiga
+estandarte|extandarte
+escepticismo|excepticismo
+espectacular|expectacular
+escolaridad|excolaridad
+estridente|extridente
+extintor|estintor
+oxigenación|osigenación
+esterilización|exterilización
+convexo|conveso
+espanto|expanto
+escarmiento|excarmiento
+sexta|sesta
+espeso|expeso
+claxon|clason
+exterior|esterior
+estupendo|extupendo
+escorpión|excorpión
+estiba|extiba
+estanque|extanque
+expandir|espandir
+peróxido|perósido
+estipulación|extipulación
+estribor|extribor
+maximizar|masimizar
+escoba|excoba
+esclavitud|exclavitud
+exposición|esposición
+estrategia|extrategia
+externo|esterno
+espionaje|expionaje
+espeluznante|expeluznante
+estuche|extuche
+interconexión|interconesión
+escénico|excénico
+estrógeno|extrógeno
+escuadra|excuadra
+monóxido|monósido
+escandaloso|excandaloso
+estampado|extampado
+exponente|esponente
+estreno|extreno
+estéis|extéis
+extensivo|estensivo
+exterminio|esterminio
+escaparate|excaparate
+esfinge|exfinge
+esclavo|exclavo
+praxis|prasis
+establo|extablo`,
+  gj: `dirigida|dirijida
+aborigen|aborijen
+rígido|ríjido
+personaje|personage;20
+objetar|obgetar
+rugido|rujido
+prodigio|prodijio
+jeque|geque
+reportaje|reportage;20
+generacional|jeneracional
+bagaje|bagage;20
+epistemología|epistemolojía;21
+largometraje|largometrage;20
+mensaje|mensage;20
+falange|falanje
+naufragio|naufrajio
+regenerar|rejenerar
+rojizo|rogizo
+pedagógico|pedagójico
+oleaje|oleage;20
+desprestigiar|desprestijiar
+conjetura|congetura
+exagerado|exajerado
+ingenua|injenua
+higiénico|hijiénico
+cojera|cogera;22
+agitador|ajitador
+porcentaje|porcentage;20
+gesta|jesta
+alérgico|alérjico
+litigio|litijio
+astrología|astrolojía;21
+ingenuidad|injenuidad
+imaginaria|imajinaria
+pasajero|pasagero;22
+fugitivo|fujitivo
+germánico|jermánico
+argelino|arjelino
+gerencia|jerencia
+angelito|anjelito
+enérgico|enérjico
+homogéneo|homojéneo
+abordaje|abordage;20
+antoje|antoge
+biotecnología|biotecnolojía;21
+gelatina|jelatina
+cortometraje|cortometrage;20
+regencia|rejencia;23
+tipología|tipolojía;21
+exigir|exijir;24
+falangista|falanjista
+digestión|dijestión
+liturgia|liturjia
+recoger|recojer;24
+libertinaje|libertinage;20
+angina|anjina
+agilidad|ajilidad
+diligente|dilijente;23
+mestizaje|mestizage;20
+dirigir|dirijir;24
+subjetividad|subgetividad
+religiosidad|relijiosidad
+escogido|escojido
+granjero|grangero;22
+negligencia|neglijencia;23
+genoma|jenoma
+jerárquico|gerárquico
+registrador|rejistrador
+canje|cange
+voltaje|voltage;20
+arbitraje|arbitrage;20
+ingenioso|injenioso
+originar|orijinar
+gemelo|jemelo
+flojera|flogera;22
+lejía|legía
+ejido|egido
+recogido|recojido
+legislar|lejislar
+fingir|finjir;24
+tejer|teger
+majestuoso|magestuoso
+colegiado|colejiado
+marginado|marjinado
+evangelización|evanjelización
+cajero|cagero;22
+regir|rejir;24
+genialidad|jenialidad
+lenguaje|lenguage;20
+agilizar|ajilizar
+indigente|indijente;23
+colegio|colejio
+paleontología|paleontolojía;21
+aljibe|algibe
+contingente|continjente;23
+efigie|efijie
+detergente|deterjente;23
+nigeriano|nijeriano
+genial|jenial
+masaje|masage;20
+arqueológico|arqueolójico;21
+peritaje|peritage;20
+regio|rejio
+engendrar|enjendrar
+callejero|callegero;22
+geológico|jeológico|geolójico;21
+geometría|jeometría;25
+jerez|gerez
+álgebra|áljebra
+fichaje|fichage;20
+colágeno|colájeno
+girasol|jirasol
+vejez|vegez
+génesis|jénesis
+camuflaje|camuflage;20
+jerga|gerga
+laringe|larinje
+gestor|jestor
+tangente|tanjente;23
+viaje|viage;20
+sumergido|sumerjido
+bajista|bagista
+microbiología|microbiolojía;21
+estratégico|estratéjico
+ginecólogo|jinecólogo
+forajido|foragido
+almacenaje|almacenage;20
+geográfico|jeográfico;25
+bajito|bagito
+elegir|elejir;24
+sujetar|sugetar
+dramaturgia|dramaturjia
+demagogia|demagojia
+cronología|cronolojía;21
+gentileza|jentileza
+nanotecnología|nanotecnolojía;21
+germano|jermano
+crujiente|crugiente
+morfología|morfolojía;21
+trilogía|trilojía;21
+etiología|etiolojía;21
+resurgir|resurjir;24
+magistratura|majistratura
+nostálgico|nostáljico
+plumaje|plumage;20
+germen|jermen
+carruaje|carruage;20
+anclaje|anclage;20
+georgiano|jeorgiano|georjiano;25
+filología|filolojía;21
+metalurgia|metalurjia
+regidor|rejidor
+genealógico|jenealógico|genealójico;21
+virgen|virjen
+fisiología|fisiolojía;21
+magia|majia
+jeringa|geringa
+ejercitar|egercitar
+apogeo|apojeo
+vigilante|vijilante
+fragilidad|frajilidad
+congelar|conjelar
+jesuita|gesuita
+energético|enerjético
+redirigir|redirijir;24
+emerger|emerjer;24
+sugerir|sujerir
+tijera|tigera;22
+álgido|áljido
+beige|beije
+encaje|encage;20
+dopaje|dopage;20
+quirúrgico|quirúrjico
+longevidad|lonjevidad
+maquillaje|maquillage;20
+refugiado|refujiado
+germinación|jerminación
+longitudinal|lonjitudinal
+ajeno|ageno
+corregir|correjir;24
+enajenación|enagenación
+proteger|protejer;24
+analógico|analójico;21
+restringido|restrinjido
+acoger|acojer;24
+epidemiología|epidemiolojía;21
+geopolítica|jeopolítica;25
+brujería|brugería;22
+legitimar|lejitimar
+perejil|peregil
+refrigeración|refrijeración
+contagioso|contajioso;26
+erigir|erijir;24
+vigilia|vijilia
+traje|trage;20
+regente|rejente;23
+patinaje|patinage;20
+insurgencia|insurjencia;23
+coraje|corage;20
+jirafa|girafa
+homenaje|homenage;20
+paraje|parage;20
+flagelo|flajelo
+consejería|consegería;22
+apología|apolojía;21
+sagitario|sajitario
+biológico|biolójico;21
+convergencia|converjencia;23
+sujetador|sugetador
+trigésimo|trijésimo
+escoger|escojer;24
+jinete|ginete
+primogénito|primojénito
+giratoria|jiratoria
+envejecido|envegecido
+gigantesco|jigantesco
+alienígena|alieníjena
+radiología|radiolojía;21
+bajeza|bageza
+antología|antolojía;21
+viraje|virage;20
+doblaje|doblage;20
+arcángel|arcánjel
+cogido|cojido
+etimología|etimolojía;21
+blindaje|blindage;20
+injerto|ingerto
+tangible|tanjible
+odontología|odontolojía;21
+misógino|misójino
+ingesta|injesta
+gentil|jentil
+tragedia|trajedia
+logístico|lojístico
+gentuza|jentuza
+progenitor|projenitor
+presagio|presajio
+engranaje|engranage;20
+gitano|jitano
+reciclaje|reciclage;20
+privilegiar|privilejiar
+agitación|ajitación
+ligero|lijero
+ejecutor|egecutor
+acogido|acojido
+chantaje|chantage;20
+masajista|masagista
+meteorológico|meteorolójico;21
+terminología|terminolojía;21
+ecologista|ecolojista
+logia|lojia;21
+patología|patolojía;21
+vegetariano|vejetariano
+genuino|jenuino
+mensajería|mensagería;22
+alergia|alerjia
+vorágine|vorájine
+vigésimo|vijésimo
+neurología|neurolojía;21
+agitar|ajitar`,
+  bv: `grabador|gravador
+daban|davan
+voltear|boltear
+evolucionar|ebolucionar
+deber|dever
+depresivo|depresibo;27
+formativo|formatibo;27
+debido|devido
+vender|bender
+aviador|abiador
+júbilo|júvilo
+vayan|bayan
+vandalismo|bandalismo
+revestimiento|rebestimiento
+borrego|vorrego
+bingo|vingo
+venir|benir
+variabilidad|bariabilidad|variavilidad;28
+conservadurismo|conserbadurismo
+veintena|beintena
+barra|varra
+labia|lavia
+ventura|bentura
+tribal|trival
+verdugo|berdugo
+agresividad|agresibidad
+vosotros|bosotros
+balazo|valazo
+hubiera|huviera
+vocacional|bocacional
+reivindicar|reibindicar
+obertura|overtura
+debilidad|devilidad;28
+arbusto|arvusto
+boricua|voricua
+viento|biento
+veneración|beneración
+barba|barva|varba
+cabida|cavida
+lavanda|labanda
+supervisor|superbisor
+habitar|havitar
+vecindad|becindad
+bañado|vañado
+gaviota|gabiota
+vitalidad|bitalidad
+cultivado|cultibado
+banal|vanal
+rebajar|revajar
+privado|pribado
+lavabo|lababo|lavavo
+debacle|devacle
+abonar|avonar
+viernes|biernes
+devenir|debenir
+sirvienta|sirbienta
+buenaventura|vuenaventura|buenabentura
+caribeño|cariveño
+búfalo|vúfalo
+versículo|bersículo
+móvil|móbil
+barro|varro
+volver|bolver|volber
+banco|vanco
+revuelto|rebuelto
+turbina|turvina
+vista|bista
+prevalencia|prebalencia
+futbolístico|futvolístico
+pavimentación|pabimentación
+burocrático|vurocrático
+lavado|labado
+subordinado|suvordinado
+bucle|vucle
+trovador|trobador
+rivalidad|ribalidad
+levante|lebante
+visibilizar|bisibilizar|visivilizar
+superávit|superábit
+barato|varato
+caoba|caova
+cascabel|cascavel
+jabalí|javalí
+diabólico|diavólico
+probado|provado
+probable|provable
+curva|curba
+encubierto|encuvierto
+clava|claba
+antivirus|antibirus
+travieso|trabieso
+colaborativo|colavorativo|colaboratibo;27
+devastación|debastación
+calavera|calabera
+descriptivo|descriptibo;27
+encabezar|encavezar
+libertad|livertad
+banalidad|vanalidad
+aperitivo|aperitibo;27
+vertedero|bertedero
+salvamento|salbamento
+polvo|polbo
+cobija|covija
+acabar|acavar
+declive|declibe
+venia|benia
+alternativa|alternatiba;27
+bonanza|vonanza
+provecho|probecho
+balneario|valneario
+recibido|recivido
+aviso|abiso
+ferviente|ferbiente
+cursiva|cursiba;27
+devoto|deboto
+barrio|varrio
+busto|vusto
+bilis|vilis
+privación|pribación
+primaveral|primaberal
+visualización|bisualización
+cobertura|covertura
+turbo|turvo
+verano|berano
+vaciar|baciar
+ómnibus|ómnivus
+jovencito|jobencito
+reservar|reserbar
+vestir|bestir
+bordado|vordado
+levadura|lebadura
+banda|vanda
+vaina|baina
+revólver|rebólver|revólber
+imprevisto|imprebisto
+caballería|cavallería
+bufete|vufete
+bacteria|vacteria
+baraja|varaja
+revoque|reboque
+albedrío|alvedrío
+olivo|olibo
+avante|abante
+antibiótico|antiviótico
+gobernador|governador
+bisagra|visagra
+bebido|vebido|bevido
+prueba|prueva
+balacera|valacera
+arrebato|arrevato
+benefactor|venefactor
+vuestro|buestro
+nebulosa|nevulosa
+habiendo|haviendo
+vinculante|binculante
+andaba|andava
+trivial|tribial
+cabaret|cavaret
+saliva|saliba
+bautismo|vautismo
+rebelde|revelde
+ultravioleta|ultrabioleta
+beber|bever|veber
+estuviera|estubiera
+gaveta|gabeta
+estuve|estube
+cuervo|cuerbo
+reverendo|reberendo
+baile|vaile
+alborada|alvorada
+sorbo|sorvo
+deliberada|deliverada
+barriada|varriada
+viudo|biudo
+validación|balidación
+silbido|silvido
+porvenir|porbenir
+volátil|bolátil
+suavizar|suabizar
+severidad|seberidad
+búlgaro|vúlgaro
+esclava|esclaba
+bando|vando
+abortar|avortar
+soberbia|sobervia|soverbia
+sabor|savor
+vergel|bergel
+intensivo|intensibo;27
+velar|belar
+defensivo|defensibo;27
+ilustrativo|ilustratibo;27
+ovación|obación
+cerveza|cerbeza
+cobardía|covardía
+chabacano|chavacano
+oliva|oliba
+versatilidad|bersatilidad
+vivero|bivero|vibero
+beneficio|veneficio
+boicotear|voicotear
+aprovechar|aprobechar
+lavandera|labandera
+barniz|varniz
+ovejero|obejero
+turba|turva
+abertura|avertura
+vuelo|buelo
+cognitivo|cognitibo;27
+atrevimiento|atrebimiento
+lavadero|labadero
+bravo|brabo
+provocador|probocador
+hubieses|huvieses
+veintitrés|beintitrés
+vesícula|besícula
+bazar|vazar
+absorbente|absorvente
+sabiendas|saviendas
+pubertad|puvertad
+narrativo|narratibo;27
+adversidad|adbersidad;29
+rebeca|reveca
+diversificación|dibersificación
+óvulo|óbulo
+carbonato|carvonato
+bitácora|vitácora
+sabana|savana
+caballo|cavallo
+vulgar|bulgar
+provisto|probisto
+obsesivo|obsesibo;27
+verde|berde
+robótica|rovótica
+afirmativo|afirmatibo;27
+viñeta|biñeta
+escobar|escovar
+barco|varco
+virtuoso|birtuoso
+bestia|vestia
+budista|vudista
+bocado|vocado
+aprobado|aprovado
+billete|villete
+viejo|biejo
+banquero|vanquero
+vietnamita|bietnamita
+baluarte|valuarte
+escribir|escrivir
+balón|valón
+venda|benda
+avería|abería
+bastión|vastión
+biopsia|viopsia;30
+cervical|cerbical
+bulto|vulto
+traba|trava
+vitrina|bitrina
+bisturí|visturí
+lóbulo|lóvulo
+novedoso|nobedoso
+barrer|varrer
+autogobierno|autogovierno
+derribado|derrivado
+bajar|vajar
+abierto|avierto
+iceberg|iceverg
+verdadero|berdadero
+alberca|alverca
+bibliotecario|vibliotecario
+bengala|vengala
+lavar|labar
+nueve|nuebe
+trova|troba
+globo|glovo
+bucear|vucear
+arzobispado|arzovispado
+prevén|prebén
+movilidad|mobilidad
+bocina|vocina
+bastante|vastante
+eslabón|eslavón
+cardiovascular|cardiobascular
+balde|valde
+cavar|cabar
+volando|bolando
+bandido|vandido
+activismo|actibismo
+acabo|acavo
+trabajar|travajar
+corroborar|corrovorar
+reversa|rebersa
+bucal|vucal
+burgués|vurgués
+vacacional|bacacional
+berro|verro
+alfabetización|alfavetización
+perverso|perberso
+novio|nobio
+carabela|caravela
+labor|lavor
+provenir|probenir
+vasco|basco
+plebe|pleve
+vigoroso|bigoroso
+individualismo|indibidualismo
+veleta|beleta
+boleta|voleta
+victorioso|bictorioso
+bohemio|vohemio
+digestivo|digestibo;27
+recibir|recivir
+barómetro|varómetro
+voleibol|boleibol|voleivol
+abajo|avajo
+cobarde|covarde
+bastardo|vastardo
+sublevación|sublebación
+preventivo|prebentivo|preventibo;27
+bandera|vandera
+motivar|motibar
+robusto|rovusto
+batir|vatir
+vanguardista|banguardista
+revelador|rebelador
+sabio|savio
+evacuar|ebacuar
+chaval|chabal
+arroba|arrova
+festivo|festibo;27
+alabanza|alavanza
+valija|balija
+pelvis|pelbis
+obelisco|ovelisco
+taberna|taverna
+liviana|libiana
+equitativo|equitatibo;27
+clave|clabe
+bélico|vélico
+abadía|avadía
+observar|obserbar
+coronavirus|coronabirus
+buzón|vuzón
+bondadoso|vondadoso
+barbaridad|varbaridad|barvaridad
+breve|brebe
+vector|bector
+bache|vache
+revocatorio|rebocatorio
+anduvo|andubo
+fobia|fovia
+analfabeto|analfaveto
+proverbio|proberbio|provervio
+navarro|nabarro
+aventurero|abenturero
+volador|bolador
+haberles|haverles
+salva|salba
+vicepresidencia|bicepresidencia
+bombón|vombón
+nevado|nebado
+jubilado|juvilado
+navío|nabío
+vecinal|becinal
+levantar|lebantar
+altavoz|altaboz
+caverna|caberna
+balance|valance
+vuelta|buelta
+divinidad|dibinidad
+baranda|varanda
+silbar|silvar
+global|gloval
+vértice|bértice
+atribuir|atrivuir
+vital|bital
+velos|belos
+deriva|deriba
+agravante|agrabante
+valor|balor
+constructiva|constructiba;27
+pubis|puvis
+renovador|renobador
+venta|benta
+estabilización|estavilización
+becario|vecario
+arriba|arriva
+arbitral|arvitral
+estaban|estavan
+llevar|llebar
+suave|suabe
+entrevistar|entrebistar
+calvo|calbo
+caber|caver
+arboleda|arvoleda
+mobiliario|moviliario
+vetar|betar
+valer|baler
+reventar|rebentar
+ballet|vallet
+rival|ribal
+caravana|carabana
+derivación|deribación
+bancada|vancada
+rabia|ravia
+baronesa|varonesa
+vertiente|bertiente
+nochebuena|nochevuena
+iberoamericano|iveroamericano
+aprobar|aprovar
+nerviosismo|nerbiosismo
+controvertido|controbertido
+cabello|cavello
+batido|vatido
+habilitación|havilitación
+derribo|derrivo
+tibio|tivio
+solvencia|solbencia
+bolígrafo|volígrafo
+oveja|obeja
+comparativo|comparatibo;27`,
+  cz: `balanza|balansa
+censo|senso
+caserío|cacerío
+realeza|realesa
+cruzada|crusada
+beses|beces
+ceder|seder
+condicionado|condisionado
+explosión|exploción
+falaz|falas
+consenso|concenso
+eficaz|eficas
+inducción|indución
+choza|chosa
+residir|recidir
+torpeza|torpesa
+secreción|secrección|secresión
+asiento|aciento
+demasiado|demaciado
+consejero|concejero
+visionario|vicionario
+riqueza|riquesa
+reclusión|reclución
+titulación|titulacción|titulasión
+tocino|tosino
+rapidez|rapides
+cisco|sisco
+disuasión|disuación
+socio|sosio
+ansioso|ancioso
+adultez|adultes
+juzgar|jusgar
+zorro|sorro
+fascista|facista
+terraza|terrasa
+relajación|relajacción|relajasión
+calidez|calides
+chorizo|choriso
+normalizar|normalisar
+occidental|ocidental
+necesidad|nececidad|nesesidad
+accionista|acionista
+viudez|viudes
+pasión|pación
+suspensión|suspención
+incisión|incición|insisión
+silicio|silisio
+persecución|persecusión|persecucción
+consecuencia|concecuencia|consecuensia;31
+deseo|deceo
+lanza|lansa
+naturaleza|naturalesa
+rectificación|rectificacción|rectificasión
+alcance|alcanse
+priorizar|priorisar
+mezcla|mescla
+adefesio|adefecio
+cisma|sisma
+nacer|naser
+precedente|presedente
+acción|ación
+idiotez|idiotes
+segregación|segregacción|segregasión
+culminación|culminacción|culminasión
+licencia|licensia|lisencia;31
+celda|selda
+manzana|mansana
+precoz|precos
+dulce|dulse
+fascinante|facinante
+empezar|empesar
+asociar|asosiar
+inserto|incerto
+socialización|socializacción|socializasión
+danza|dansa
+cerebro|serebro
+confiscación|confiscacción|confiscasión
+intensificar|intencificar
+sencillez|sencilles|sensillez
+presente|precente
+limpieza|limpiesa
+gazpacho|gaspacho
+fuerza|fuersa
+absolución|absolucción|absolusión
+nariz|naris
+inducir|indusir
+acelerador|aselerador
+iglesia|iglecia
+realizador|realisador
+desierto|decierto
+afición|aficción|afisión
+paciencia|pasiencia|paciensia;31
+penitencia|penitensia;31
+distorsión|distorción
+frenesí|frenecí
+feroz|feros
+tensión|tención
+decente|desente
+cifra|sifra
+afección|afeción
+cedro|sedro
+hazla|hasla
+conjugación|conjugacción|conjugasión
+conclusión|conclución
+alternancia|alternansia;31
+imputación|imputacción|imputasión
+vicio|visio
+sensible|sencible
+acidez|acides|asidez
+bronceado|bronseado
+alucinante|alusinante
+rocío|rosío
+proeza|proesa
+profesional|profecional
+necio|nesio
+invasión|invación
+centinela|sentinela
+regularización|regularizacción|regularizasión
+narcisismo|narcicismo|narsisismo
+concordancia|concordansia;31
+ansia|ancia
+cenar|senar
+seiscientos|seicientos
+perdición|perdicción|perdisión
+aprendizaje|aprendisaje
+afianzar|afiansar
+trece|trese
+amenaza|amenasa
+comienzo|comienso
+traducción|tradución
+concentrar|consentrar
+forzosa|forsosa
+propulsión|propulción
+esperanza|esperansa
+solicitante|solisitante
+rasero|racero
+ridiculez|ridicules
+matriz|matris
+comercializar|comersializar|comercialisar
+obsolescencia|obsolecencia|obsolescensia;31
+importantísimo|importantícimo
+cesta|sesta
+celta|selta
+frase|frace
+pacifista|pasifista
+conocer|conoser
+relación|relacción|relasión
+mezclado|mesclado
+ocasión|ocación
+parecer|pareser
+considerar|conciderar
+mesita|mecita
+mezquita|mesquita
+dicción|dición
+avergonzado|avergonsado
+desestabilizar|desestabilisar|decestabilizar
+comparecer|compareser
+inspeccionar|inspecionar
+perdiz|perdis
+florecer|floreser
+forense|forence
+plaza|plasa
+bizcocho|biscocho
+contención|contensión
+adolescente|adolecente
+fósil|fócil
+magnesio|magnecio
+cesar|sesar
+evidenciar|evidensiar
+caliza|calisa
+citar|sitar
+enfatizar|enfatisar
+posesión|poseción|pocesión
+ocasionar|ocacionar
+vecino|vesino
+precipicio|presipicio|precipisio
+fundacional|fundasional
+profundización|profundizacción|profundizasión
+coalición|coalisión|coalicción
+conocedor|conosedor
+cuarzo|cuarso
+pobreza|pobresa
+especificación|especificacción|especificasión
+feliz|felis
+publicista|publisista
+organizativo|organisativo
+eutanasia|eutanacia
+jazmín|jasmín
+regresión|regreción
+maceta|maseta
+clemencia|clemensia;31
+introducción|introdución
+reciclar|resiclar
+relucir|relusir
+provisional|provicional
+ofrecimiento|ofresimiento
+concejal|consejal
+leucemia|leusemia
+terciopelo|tersiopelo
+monitorización|monitorizacción|monitorizasión
+prevalecer|prevaleser
+cocción|coción
+presidio|precidio
+calza|calsa
+cinta|sinta
+alcanzar|alcansar
+proseguir|proceguir
+consagración|consagracción|consagrasión
+sección|seción
+alzar|alsar
+sensatez|sensates
+optimizar|optimisar
+desistir|decistir
+distensión|distención
+cetro|setro
+tristeza|tristesa
+hazme|hasme
+arroz|arros
+comenzar|comensar
+incitar|insitar
+intencional|intensional
+ejercicio|ejercisio|ejersicio
+pecera|pesera
+metafísica|metafícica
+ansiedad|anciedad
+atroz|atros
+zumba|sumba
+gozar|gosar
+disciplinario|diciplinario
+escena|ecena
+becerra|beserra
+eclesiástico|ecleciástico
+vitalicio|vitalisio
+visera|vicera
+perfección|perfeción
+obsesión|obseción
+purificación|purificacción|purificasión
+resurrección|resurreción
+sedición|sedicción|sedisión
+pedazo|pedaso
+lanzador|lansador
+izquierda|isquierda
+improvisación|improvisacción|improvisasión
+celos|selos
+capacidad|capasidad
+piscina|picina
+rizado|risado
+acerca|aserca
+censura|sensura
+sensacional|sensasional
+corazón|corasón
+anestesia|anestecia
+trozo|troso
+pieza|piesa
+racismo|rasismo
+inconsciente|inconciente
+autorizar|autorisar
+malicia|malisia
+maduración|maduracción|madurasión
+diccionario|dicionario
+primicia|primisia
+intervención|intervensión
+sesión|seción
+sauce|sause
+descifrar|decifrar
+consistorio|concistorio
+cintura|sintura
+enseñanza|enseñansa|enceñanza
+anticipar|antisipar
+quicio|quisio
+firmeza|firmesa
+contradicción|contradición
+tracción|tración
+rigidez|rigides
+preciso|presiso
+cisterna|sisterna
+gracia|grasia
+esfuerzo|esfuerso
+corrección|correción
+marciano|marsiano
+civil|sivil
+deforestación|deforestacción|deforestasión
+conocido|conosido
+convección|conveción
+rezar|resar
+acontecido|acontesido
+imaginación|imaginacción|imaginasión
+noticia|notisia
+necesario|nesesario
+contestación|contestacción|contestasión
+producción|produción
+racionalidad|rasionalidad
+ascensión|ascención|acensión
+lencería|lensería
+ozono|osono
+preciado|presiado
+buzos|busos
+incidir|insidir
+floración|floracción|florasión
+analizar|analisar
+cerda|serda
+progresión|progreción
+afectación|afectacción|afectasión
+partícipe|partísipe
+cursi|curci
+albornoz|albornos
+abusivo|abucivo
+distanciamiento|distansiamiento
+dirección|direción
+negociador|negosiador
+beneficiario|benefisiario
+cementerio|sementerio
+zapato|sapato
+bozal|bosal
+dulzura|dulsura
+frazada|frasada
+trescientas|trecientas
+gimnasio|gimnacio
+zarpa|sarpa
+visceral|viceral
+timidez|timides
+circunferencia|sircunferencia|circunferensia;31
+protección|proteción
+parecido|paresido
+grandeza|grandesa
+tradición|tradicción|tradisión
+encima|ensima
+fuésemos|fuécemos
+decencia|desencia|decensia;31
+gracioso|grasioso
+lince|linse
+paliza|palisa
+placentero|plasentero
+franqueza|franquesa
+colección|coleción
+reducción|redución
+actriz|actris
+hipocresía|hipocrecía
+buceo|buseo
+extracción|extración
+eminencia|eminensia;31
+cielo|sielo
+alzamiento|alsamiento
+influenciar|influensiar
+enlazar|enlasar
+conciliar|consiliar
+bizarro|bisarro
+cinema|sinema
+precisar|presisar
+zafiro|safiro
+asesino|asecino|acesino
+persuasión|persuación
+brazo|braso
+rescisión|recisión|rescición
+encina|ensina
+díselo|dícelo
+destrucción|destrución
+mencionar|mensionar
+pontífice|pontífise
+placer|plaser
+avaricia|avarisia
+generalización|generalizacción|generalizasión
+macizo|masizo|maciso
+fluidez|fluides
+encarcelar|encarselar
+apasionante|apacionante
+enloquecer|enloqueser
+cacique|casique
+torcer|torser
+demarcación|demarcacción|demarcasión
+confianza|confiansa
+cerro|serro
+disfunción|disfunsión
+cianuro|sianuro
+censurar|sensurar
+descalzo|descalso
+colisión|colición
+cruce|cruse
+insurrección|insurreción
+irrigación|irrigacción|irrigasión
+merced|mersed
+empiece|empiese
+concepto|consepto
+felicitación|felicitacción|felicitasión
+discusión|discución
+encerrar|enserrar
+desconocer|desconoser
+acera|asera
+cierta|sierta
+cereza|ceresa|sereza
+patrocinador|patrosinador
+residencia|recidencia|residensia;31
+orificio|orifisio
+cacerola|caserola
+pizca|pisca
+recibimiento|resibimiento
+resignación|resignacción|resignasión
+compulsivo|compulcivo
+ciénaga|siénaga
+sacerdotal|saserdotal
+depuración|depuracción|depurasión
+seleccionar|selecionar
+decisión|decición|desisión
+acento|asento
+silenciar|silensiar
+certero|sertero
+constelación|constelacción|constelasión
+extensión|extención
+malversación|malversacción|malversasión
+saciedad|sasiedad
+paréntesis|paréntecis
+cínico|sínico
+darse|darce
+estupidez|estupides
+preciosa|presiosa
+cocina|cosina
+hazlo|haslo
+suceso|suseso
+profecía|profesía
+accidente|acidente
+excitante|exsitante
+matiz|matis
+descendencia|decendencia|descendensia;31
+belleza|bellesa
+ceremonial|seremonial
+construcción|construción
+vizconde|visconde
+carroza|carrosa
+cepeda|sepeda
+negocio|negosio`,
+  til: `ático|atico;32
+néctar|nectar;33
+confección|confeccion;34
+lápiz|lapiz;35
+convicción|conviccion;34
+semáforo|semaforo;32
+conducción|conduccion;34
+reclamación|reclamacion;34
+acústica|acustica;32
+mediodía|mediodia;36
+triatlón|triatlon;34
+débito|debito;32
+anónimo|anonimo;32
+autocrítica|autocritica;32
+altísimo|altisimo;32
+plátano|platano;32
+únete|unete;32
+seáis|seais;37
+gramática|gramatica;32
+importación|importacion;34
+dirán|diran;34
+tentación|tentacion;34
+próximamente|proximamente;38
+festín|festin;34
+liquidación|liquidacion;34
+angélica|angelica;32
+bárbaro|barbaro;32
+níquel|niquel;39
+diáspora|diaspora;32
+grandísimo|grandisimo;32
+legión|legion;34
+peluquería|peluqueria;36
+cátedra|catedra;32
+combustión|combustion;34
+cafetería|cafeteria;36
+estarás|estaras;37
+agonía|agonia;36
+evasión|evasion;34
+judía|judia;36
+genéticamente|geneticamente;38
+pésame|pesame;32
+lesión|lesion;34
+ventilación|ventilacion;34
+belén|belen;34
+distraído|distraido;36
+portón|porton;34
+jamón|jamon;34
+políticamente|politicamente;38
+fénix|fenix;40
+tipografía|tipografia;36
+fuéramos|fueramos;32
+hígado|higado;32
+húmedo|humedo;32
+imitación|imitacion;34
+enfermería|enfermeria;36
+anarquía|anarquia;36
+respiración|respiracion;34
+melón|melon;34
+verónica|veronica;32
+cortesía|cortesia;36
+simpático|simpatico;32
+múltiple|multiple;32
+póliza|poliza;32
+modificación|modificacion;34
+cañón|cañon;34
+maletín|maletin;34
+financiación|financiacion;34
+fantasía|fantasia;36
+justificación|justificacion;34
+veintidós|veintidos;37
+guaraní|guarani;41
+sostén|sosten;34
+centurión|centurion;34
+portátil|portatil;39
+separación|separacion;34
+pentágono|pentagono;32
+autobús|autobus;37
+háganlo|haganlo;32
+ateísmo|ateismo;36
+tubería|tuberia;36
+difícilmente|dificilmente;38
+exageración|exageracion;34
+sultán|sultan;34
+estadía|estadia;36
+sartén|sarten;34
+pirámide|piramide;32
+lotería|loteria;36
+títere|titere;32
+manía|mania;36
+suposición|suposicion;34
+ética|etica;32
+equivocación|equivocacion;34
+indignación|indignacion;34
+dinastía|dinastia;36
+botón|boton;34
+humillación|humillacion;34
+décima|decima;32
+instantánea|instantanea;32
+mártir|martir;33
+túnel|tunel;39
+íbamos|ibamos;32
+cómoda|comoda;32
+graduación|graduacion;34
+tapón|tapon;34
+listón|liston;34
+pabellón|pabellon;34
+económicamente|economicamente;38
+cúmulo|cumulo;32
+irónico|ironico;32
+señoría|señoria;36
+moderación|moderacion;34
+fortín|fortin;34
+colchón|colchon;34
+torreón|torreon;34
+apóstol|apostol;39
+espécimen|especimen;32
+partición|particion;34
+prójimo|projimo;32
+retención|retencion;34
+maldición|maldicion;34
+moción|mocion;34
+capitanía|capitania;36
+especulación|especulacion;34
+computación|computacion;34
+telefonía|telefonia;36
+proporción|proporcion;34
+apagón|apagon;34
+clásica|clasica;32
+cándido|candido;32
+negociación|negociacion;34
+irónicamente|ironicamente;38
+problemático|problematico;32
+cólera|colera;32
+camarón|camaron;34
+mágicamente|magicamente;38
+desesperación|desesperacion;34
+alcázar|alcazar;33
+zoológico|zoologico;32
+dirías|dirias;36
+dimisión|dimision;34
+diversión|diversion;34
+desvío|desvio;36
+cantón|canton;34
+dámelo|damelo;32
+artístico|artistico;32
+mansión|mansion;34
+cerámica|ceramica;32
+crepúsculo|crepusculo;32
+fósforo|fosforo;32
+rincón|rincon;34
+algodón|algodon;34
+mandíbula|mandibula;32
+astronomía|astronomia;36
+negación|negacion;34
+ídolo|idolo;32
+inspección|inspeccion;34
+genérico|generico;32
+quirófano|quirofano;32
+cráter|crater;33
+tontería|tonteria;36
+cartón|carton;34
+módem|modem;42
+memorándum|memorandum;42
+logística|logistica;32
+indemnización|indemnizacion;34
+decepción|decepcion;34
+informática|informatica;32
+porción|porcion;34
+creído|creido;36
+estadístico|estadistico;32
+valentía|valentia;36
+potosí|potosi;41
+rotación|rotacion;34
+víveres|viveres;32
+meditación|meditacion;34
+maestría|maestria;36
+opresión|opresion;34
+asunción|asuncion;34
+delfín|delfin;34
+piñón|piñon;34
+aeronáutica|aeronautica;32
+bolsón|bolson;34
+prótesis|protesis;32
+freír|freir;36
+buenísimo|buenisimo;32
+cordón|cordon;34
+némesis|nemesis;32
+sintético|sintetico;32
+solían|solian;36
+automática|automatica;32
+fúnebre|funebre;32
+útero|utero;32
+clímax|climax;40
+índole|indole;32
+mismísimo|mismisimo;32
+jabón|jabon;34
+jugábamos|jugabamos;32
+cabezón|cabezon;34
+balcón|balcon;34
+tranvía|tranvia;36
+guardería|guarderia;36
+cóndor|condor;33
+águila|aguila;32
+pésimo|pesimo;32
+bastón|baston;34
+podréis|podreis;37
+estéreo|estereo;32
+boletín|boletin;34
+periférico|periferico;32
+biología|biologia;36
+marrón|marron;34
+discriminación|discriminacion;34
+flúor|fluor;43
+anatomía|anatomia;36
+increíblemente|increiblemente;38
+irlandés|irlandes;37
+sinfonía|sinfonia;36
+tacón|tacon;34
+dedicación|dedicacion;34
+remuneración|remuneracion;34
+cinturón|cinturon;34
+íntegramente|integramente;38
+bajón|bajon;34
+pájaro|pajaro;32
+talón|talon;34
+precaución|precaucion;34
+revés|reves;37
+israelí|israeli;41
+recibí|recibi;41
+prócer|procer;33
+pistón|piston;34
+mitología|mitologia;36
+dándoles|dandoles;32
+cómodamente|comodamente;38
+pichón|pichon;34
+sintonía|sintonia;36
+darás|daras;37
+continuo|contínuo;44
+basílica|basilica;32
+vagón|vagon;34
+hurón|huron;34
+malecón|malecon;34
+península|peninsula;32
+dirás|diras;37
+maratón|maraton;34
+sinónimo|sinonimo;32
+farándula|farandula;32
+dándonos|dandonos;32
+épico|epico;32
+panadería|panaderia;36
+almacén|almacen;34
+mantén|manten;34
+traición|traicion;34
+hubiéramos|hubieramos;32
+saudí|saudi;41
+ferretería|ferreteria;36
+pedagogía|pedagogia;36
+fluido|fluído;45
+musulmán|musulman;34
+incógnito|incognito;32
+volcán|volcan;34
+riquísimo|riquisimo;32
+pólvora|polvora;32
+pacíficamente|pacificamente;38
+estáis|estais;37
+mojón|mojon;34
+egoísmo|egoismo;36
+cupón|cupon;34
+dímelo|dimelo;32
+ratón|raton;34
+estuviéramos|estuvieramos;32
+paracaídas|paracaidas;36
+salvación|salvacion;34
+gastronomía|gastronomia;36
+parálisis|paralisis;32
+narcotráfico|narcotrafico;32
+olímpico|olimpico;32
+pronunciación|pronunciacion;34
+ultimátum|ultimatum;42
+estarías|estarias;36
+asesoría|asesoria;36
+romaní|romani;41
+bendición|bendicion;34
+natación|natacion;34
+refrán|refran;34
+dialéctica|dialectica;32
+irías|irias;36
+comúnmente|comunmente;38
+polígono|poligono;32
+compasión|compasion;34
+zócalo|zocalo;32
+cordobés|cordobes;37
+leída|leida;36
+terapéutico|terapeutico;32
+iluminación|iluminacion;34
+salmón|salmon;34
+pizzería|pizzeria;36
+obtén|obten;34
+cálido|calido;32
+melodía|melodia;36
+podíamos|podiamos;36
+subterráneo|subterraneo;32
+talibán|taliban;34
+recaudación|recaudacion;34
+licitación|licitacion;34
+cráneo|craneo;32
+mercancía|mercancia;36
+vírgenes|virgenes;32
+rebeldía|rebeldia;36
+fanático|fanatico;32
+pudiéramos|pudieramos;32
+patán|patan;34
+consultoría|consultoria;36
+cajón|cajon;34
+tirón|tiron;34
+podáis|podais;37
+galán|galan;34
+patético|patetico;32
+habrás|habras;37
+irían|irian;36
+ataúd|ataud;43
+manipulación|manipulacion;34
+sabiduría|sabiduria;36
+sequía|sequia;36
+fracción|fraccion;34
+hábitat|habitat;32
+nutrición|nutricion;34
+sanción|sancion;34
+cocaína|cocaina;36
+mandarín|mandarin;34
+timón|timon;34
+ecología|ecologia;36
+hubiésemos|hubiesemos;32
+álamo|alamo;32
+cívico|civico;32
+proteína|proteina;36
+cédula|cedula;32
+páramo|paramo;32
+clarín|clarin;34
+vendí|vendi;41
+supremacía|supremacia;36
+empatía|empatia;36
+notificación|notificacion;34
+mística|mistica;32
+atlántico|atlantico;32
+judaísmo|judaismo;36
+menstruación|menstruacion;34
+galpón|galpon;34
+láser|laser;33
+poseído|poseido;36
+munición|municion;34
+prescripción|prescripcion;34
+admisión|admision;34
+satélite|satelite;32
+brújula|brujula;32
+vocación|vocacion;34
+podías|podias;36
+demostración|demostracion;34
+valía|valia;36
+símil|simil;39
+látigo|latigo;32
+cónsul|consul;39
+lógicamente|logicamente;38
+píldora|pildora;32
+dándose|dandose;32
+plástica|plastica;32
+confesión|confesion;34
+cesárea|cesarea;32
+metodología|metodologia;36
+seducción|seduccion;34
+imbécil|imbecil;39
+calefacción|calefaccion;34
+jugué|jugue;41
+exportación|exportacion;34
+caimán|caiman;34
+padrón|padron;34
+cómico|comico;32
+minúscula|minuscula;32
+teórico|teorico;32
+habríamos|habriamos;36
+presunción|presuncion;34
+analogía|analogia;36
+micrófono|microfono;32
+cotización|cotizacion;34
+atlético|atletico;32
+inquisición|inquisicion;34
+legítimamente|legitimamente;38
+dárselo|darselo;32
+sonreír|sonreir;36
+túnica|tunica;32
+helicóptero|helicoptero;32
+césped|cesped;46
+puntuación|puntuacion;34
+tímido|timido;32
+mejoría|mejoria;36
+judío|judio;36
+melancolía|melancolia;36
+vibración|vibracion;34
+darían|darian;36
+mención|mencion;34
+dieciséis|dieciseis;37
+carnicería|carniceria;36
+suéter|sueter;33
+pavón|pavon;34
+látex|latex;40
+sótano|sotano;32
+pulmón|pulmon;34
+ártico|artico;32
+alcaldía|alcaldia;36
+medicación|medicacion;34
+tiburón|tiburon;34
+áspero|aspero;32
+mesías|mesias;36
+neumonía|neumonia;36
+comunión|comunion;34
+riñón|riñon;34
+dinámica|dinamica;32
+carpintería|carpinteria;36
+anomalía|anomalia;36
+creíble|creible;36
+botín|botin;34
+traído|traido;36
+sermón|sermon;34
+huésped|huesped;46
+explícitamente|explicitamente;38
+exprés|expres;37
+mentón|menton;34
+decoración|decoracion;34
+sillón|sillon;34
+escuadrón|escuadron;34
+mármol|marmol;39
+vértigo|vertigo;32
+tiranía|tirania;36`,
+};
+const FRASES_2 = [
+  ["pun","Las clases acaban en ___.","junio|Junio",47],
+  ["hab","Este año ___ muchos coches en el aparcamiento.","ha habido|han habido",48],
+  ["porq","Pregúntale ___ huele a quemado.","por qué|porque|porqué",49],
+  ["homo","Tiene que ___ una explicación.","haber|a ver|haver",50],
+  ["sino","No solo canta, ___ compone.","sino que|si no que|sino",51],
+  ["jun","Me gusta la fruta, ___ el melón.","sobre todo|sobretodo",52],
+  ["que","Me dijo ___ mañana es fiesta.","que|de que",53],
+  ["ver","¿A qué hora ___?","saliste|salistes",54],
+  ["dia","Es la ___ rápida del equipo.","más|mas",55],
+  ["con","___ más tarde sea, peor.","Cuanto|Contra",56],
+  ["pun","La actriz es ___.","argentina|Argentina",57],
+  ["hab","El lunes ___ demasiadas sillas en la sala.","había|habían",48],
+  ["porq","No compré pan ___ la tienda estaba cerrada.","porque|por qué|porqué",58],
+  ["homo","La sede se ___ en Sevilla.","halla|haya|aya",59],
+  ["sino","___ duermes bien, rendirás menos.","Si no|Sino",60],
+  ["jun","Estoy cansado, ___ me voy.","así que|asique|asíque",61],
+  ["que","Pienso ___ el ascensor no funciona.","que|de que",62],
+  ["ver","Hemos ___ el problema.","resuelto|resolvido",63],
+  ["dia","Llámame ___ llegues.","cuando|cuándo",64],
+  ["con","El hacha está ___.","afilada|afilado",65],
+  ["pun","Estudia ___ por las tardes.","alemán|Alemán",66],
+  ["hab","Normalmente ___ pocas plazas en el curso.","suele haber|suelen haber",67],
+  ["porq","¿___ huele a quemado?","Por qué|Porque|Porqué",68],
+  ["homo","Si quieres, te ___ una mano.","echo|hecho",69],
+  ["sino","No quiero café, ___ té.","sino|si no",70],
+  ["jun","Yo ___ quiero ir.","también|tan bien",71],
+  ["que","Me contaron ___ mañana es fiesta.","que|de que",72],
+  ["ver","Salieron pronto, ___ el atasco.","previendo|preveyendo",73],
+  ["dia","Pregunta ___ se paga.","dónde|donde",74],
+  ["con","Se ___ zapatos.","arreglan|arregla",75],
+  ["pun","Leyó el libro en ___.","portugués|Portugués",66],
+  ["hab","Creo que ___ varios heridos en el accidente.","puede haber|pueden haber",67],
+  ["porq","Pregúntale ___ discuten tanto.","por qué|porque|porqué",49],
+  ["homo","El equipo ___ ganado.","ha|a|ah",76],
+  ["sino","No es culpa tuya, ___ mía.","sino|si no",70],
+  ["jun","No hay pruebas; ___, queda libre.","por tanto|portanto",77],
+  ["que","Me enteré ___ falta una firma.","de que|que",78],
+  ["ver","Ayer yo ___ la respuesta.","deduje|deducí",79],
+  ["dia","Este regalo es para ___.","mí|mi",80],
+  ["con","___ enseñó el piso a unos amigos.","Les|Le",81],
+  ["pun","Se casan en ___.","marzo|Marzo",47],
+  ["hab","No me extraña que ___ largas colas en la entrada.","haya|hayan",48],
+  ["porq","Quiero saber el ___ de ese cambio.","porqué|porque|por qué",82],
+  ["homo","El tren ___ llegado tarde.","ha|a|ah",76],
+  ["sino","___ llueve mañana, iremos a la playa.","Si no|Sino",60],
+  ["jun","Comió ___ que se mareó.","tan poco|tampoco",83],
+  ["que","Pienso ___ falta una firma.","que|de que",62],
+  ["ver","¿Dónde ___ las llaves?","pusiste|pusistes",54],
+  ["dia","Que nos ___ otra oportunidad.","dé|de",84],
+  ["con","___ dio un premio a las ganadoras.","Les|Le",81],
+  ["pun","Mi abuela es ___.","extremeña|Extremeña",57],
+  ["hab","Al final ___ varios heridos en el accidente.","hubo|hubieron",48],
+  ["porq","Pregúntale ___ cerraron la carretera.","por qué|porque|porqué",49],
+  ["homo","Espero que ___ aprobado el examen.","haya|halla|haiga",85],
+  ["sino","No estudia por la noche, ___ por la mañana.","sino|si no",70],
+  ["jun","Vino su primo y ___ su tía.","también|tan bien",71],
+  ["que","Creo ___ el plazo acaba hoy.","que|de que",86],
+  ["ver","¡___ prisa, que no llegamos!","Daos|Daros",87],
+  ["dia","Todo depende de ___.","él|el",88],
+  ["con","A Elena ___ mandé un mensaje.","le|la",89],
+  ["pun","La vendimia termina en ___.","octubre|Octubre",47],
+  ["hab","___ tres meses que no lo veo.","Hace|Hacen",90],
+  ["porq","Bajó el volumen ___ el bebé dormía.","porque|por qué|porqué",58],
+  ["homo","Ya he ___ los ejercicios.","hecho|echo",91],
+  ["sino","___ comes algo, te vas a marear.","Si no|Sino",60],
+  ["jun","Cobra ___ mil euros.","en torno a|entorno a",92],
+  ["que","Me di cuenta ___ el examen es el jueves.","de que|que",93],
+  ["ver","¡Chicos, ___ ya!","sentaos|sentaros",87],
+  ["dia","Al final, ___ decides.","tú|tu",94],
+  ["con","Se ___ dos locales.","traspasan|traspasa",75],
+  ["pun","La oficina cierra en ___.","agosto|Agosto",47],
+  ["hab","Normalmente ___ muchos turistas en la playa.","suele haber|suelen haber",67],
+  ["porq","Quiero saber el ___ de su enfado.","porqué|porque|por qué",82],
+  ["homo","Mi padre ___ que esperar una hora.","tuvo|tubo",95],
+  ["sino","No es azul, ___ verde.","sino|si no",70],
+  ["jun","Yo ___ lo sabía.","tampoco|tan poco",96],
+  ["que","Supongo ___ el plazo acaba hoy.","que|de que",97],
+  ["ver","Si ___ calor, nos bañaríamos.","hiciera|haría",98],
+  ["dia","Salió, ___ lloviendo.","aun|aún",99],
+  ["con","___ quitó el juguete a sus hermanos.","Les|Le",81],
+  ["pun","Mi vecina es ___.","canaria|Canaria",57],
+  ["hab","___ varios días que no llueve.","Hace|Hacen",90],
+  ["porq","No entiendo ___ han cerrado la piscina.","por qué|porque|porqué",49],
+  ["homo","Espero que ___ sitio para aparcar.","haya|halla|haiga",85],
+  ["sino","___ lo apuntas, se te olvidará.","Si no|Sino",60],
+  ["jun","Conduce con cuidado, ___ de noche.","sobre todo|sobretodo",52],
+  ["que","Me di cuenta ___ falta una firma.","de que|que",93],
+  ["ver","Ayer ella ___ el contrato.","tradujo|tradució",100],
+  ["dia","Lo quiere todo para ___.","sí|si",101],
+  ["con","A Carmen ___ robaron el bolso.","le|la",89],
+  ["pun","Entiende algo de ___.","japonés|Japonés",66],
+  ["hab","El lunes ___ largas colas en la entrada.","había|habían",48],
+  ["porq","No salimos ___ llovía a mares.","porque|por qué|porqué",58],
+  ["homo","Deja las bolsas ___.","ahí|hay|ay",102],
+  ["sino","___ entrenas, no pasarás las pruebas.","Si no|Sino",60],
+  ["jun","Pon las gafas ___.","aparte|a parte",103],
+  ["que","Me acuerdo ___ han cambiado la hora.","de que|que",104],
+  ["ver","Ayer ella ___ la respuesta.","dedujo|dedució",79],
+  ["dia","No sé ___ lo consiguió.","cómo|como",105],
+  ["con","Se ___ voluntarios.","necesitan|necesita",75],
+  ["pun","La directora es ___.","francesa|Francesa",57],
+  ["hab","Al final ___ tres controles en la carretera.","hubo|hubieron",48],
+  ["porq","No te llamé ___ me quedé sin batería.","porque|por qué|porqué",58],
+  ["homo","En la mesa ___ dos vasos.","hay|ahí|ay",106],
+  ["sino","No se rindió, ___ volvió a intentarlo.","sino que|si no que|sino",51],
+  ["jun","No ha parado ___ llegó.","desde que|desdeque",107],
+  ["que","Me enteré ___ el examen es el jueves.","de que|que",78],
+  ["ver","¡Chicas, ___ las sillas!","traed|traer",108],
+  ["dia","No sé ___ está.","dónde|donde",74],
+  ["con","Tengo ___ hambre.","mucha|mucho",109],
+  ["pun","¿Cuál está bien puntuada? Trata sobre quien llega.","Quien llegue primero abre la puerta.|Quien llegue primero, abre la puerta.",110],
+  ["hab","Mañana ___ demasiadas sillas en la sala.","habrá|habrán",48],
+  ["porq","No entiendo ___ suspendieron el acto.","por qué|porque|porqué",49],
+  ["homo","Vamos ___ una película.","a ver|haber|haver",111],
+  ["sino","No está a la derecha, ___ a la izquierda.","sino|si no",70],
+  ["jun","Se sentaron ___ la hoguera.","en torno a|entorno a",92],
+  ["que","Estoy seguro ___ quedan pocas plazas.","de que|que",112],
+  ["ver","Si ___, te ayudaría.","pudiera|podría",98],
+  ["dia","Es amable ___ con sus rivales.","aun|aún",99],
+  ["con","Se ___ a las finalistas.","premió|premiaron",113],
+  ["pun","Empiezo el ___ que viene.","viernes|Viernes",114],
+  ["hab","Normalmente ___ varios errores en el informe.","suele haber|suelen haber",67],
+  ["porq","Llegó tarde ___ perdió el autobús.","porque|por qué|porqué",58],
+  ["homo","El juez ___ dictado sentencia.","ha|a|ah",76],
+  ["sino","No solo ayudó, ___ se quedó hasta el final.","sino que|si no que|sino",51],
+  ["jun","Nadie cocina ___ como ella.","tan bien|también",115],
+  ["que","Estoy convencida ___ el plazo acaba hoy.","de que|que",116],
+  ["ver","Mi abuelo ___ hasta el faro.","anduvo|andó",117],
+  ["dia","Pregunta ___ empieza el curso.","cuándo|cuando",118],
+  ["con","El águila parecía ___.","herida|herido",119],
+  ["pun","¿Cuál está bien puntuada? Trata sobre el tren.","El tren de las ocho y media salió con retraso.|El tren de las ocho y media, salió con retraso.",110],
+  ["hab","Este año ___ pocas plazas en el curso.","ha habido|han habido",48],
+  ["porq","Repitió la prueba ___ le salió mal.","porque|por qué|porqué",58],
+  ["homo","Ya he ___ la cama.","hecho|echo",91],
+  ["sino","No lo rompió, ___ lo perdió.","sino que|si no que|sino",51],
+  ["jun","Ya es tarde, ___ date prisa.","así que|asique|asíque",61],
+  ["que","Me dijo ___ el ascensor no funciona.","que|de que",53],
+  ["ver","Ayer yo ___ la tarjeta.","introduje|introducí",120],
+  ["dia","Mi hermano ___ duerme.","aún|aun",121],
+  ["con","Se ___ muebles antiguos.","compran|compra",75],
+  ["pun","Su familia es ___.","marroquí|Marroquí",57],
+  ["hab","___ diez años que vivimos aquí.","Hace|Hacen",90],
+  ["porq","Ese es el motivo ___ rechazaron su solicitud.","por que|porqué|por qué",122],
+  ["homo","Pusieron una ___ publicitaria en la autopista.","valla|vaya|baya",123],
+  ["sino","No solo llegó tarde, ___ se fue antes.","sino que|si no que|sino",51],
+  ["jun","Si tú no vas, yo ___.","tampoco|tan poco",96],
+  ["que","Estoy seguro ___ falta una firma.","de que|que",112],
+  ["ver","¿Dónde lo ___?","compraste|comprastes",54],
+  ["dia","Tenía sueño, ___ siguió leyendo.","mas|más",124],
+  ["con","A mi tía ___ operaron la rodilla.","le|la",89],
+  ["pun","Libro los ___.","martes|Martes",114],
+  ["hab","Este año ___ varias llamadas sin contestar.","ha habido|han habido",48],
+  ["porq","Pregúntale ___ tardan tanto en contestar.","por qué|porque|porqué",49],
+  ["homo","Tiene que ___ llegado ya.","haber|a ver|haver",50],
+  ["sino","No era un perro, ___ un lobo.","sino|si no",70],
+  ["jun","Eso es un tema ___.","aparte|a parte",103],
+  ["que","Me contaron ___ la tienda cierra a las ocho.","que|de que",72],
+  ["ver","Si me ___ avisado, habría ido.","hubieras|habrías",98],
+  ["dia","No te enfades por ___.","mí|mi",80],
+  ["con","A la profesora ___ entregué el trabajo.","le|la",89],
+  ["pun","¿Cuál está bien puntuada? Le hablas a Luis.","Oye, Luis, ven un momento.|Oye Luis, ven un momento.",125],
+  ["hab","No me extraña que ___ demasiadas sillas en la sala.","haya|hayan",48],
+  ["porq","¿___ no funciona el ascensor?","Por qué|Porque|Porqué",68],
+  ["homo","Llegaron ___ casa de noche.","a|ha|ah",126],
+  ["sino","___ contesta nadie, deja un mensaje.","Si no|Sino",60],
+  ["jun","Queda ___ tiempo que no llegaremos.","tan poco|tampoco",83],
+  ["que","Me contaron ___ el ascensor no funciona.","que|de que",72],
+  ["ver","¿Cuándo ___ el carné?","perdiste|perdistes",54],
+  ["dia","Volvió en ___ enseguida.","sí|si",101],
+  ["con","Mira ___ aula.","esta|este",127],
+  ["pun","Me voy de viaje en ___.","julio|Julio",47],
+  ["hab","Creo que ___ tres controles en la carretera.","puede haber|pueden haber",67],
+  ["porq","¿___ ha subido el precio?","Por qué|Porque|Porqué",68],
+  ["homo","Voy ___ comprar pan.","a|ha|ah",126],
+  ["sino","No trajo flores, ___ bombones.","sino|si no",70],
+  ["jun","No contesta, ___ le dejaré una nota.","así que|asique|asíque",61],
+  ["que","Me di cuenta ___ el plazo acaba hoy.","de que|que",93],
+  ["ver","¡Vosotros dos, ___ un momento!","esperad|esperar",108],
+  ["dia","Pregunta ___ está abierto.","si|sí",128],
+  ["con","Vive cerca ___.","de mí|mío",129],
+  ["pun","¿Cuál está bien puntuada? Le hablas a unos señores.","Pasen, señores.|Pasen señores.",125],
+  ["hab","El lunes ___ varios errores en el informe.","había|habían",48],
+  ["porq","¿___ han cerrado la piscina?","Por qué|Porque|Porqué",68],
+  ["homo","Se puso ___ estudiar.","a|ha|ah",126],
+  ["sino","No pidió ayuda, ___ consejo.","sino|si no",70],
+  ["jun","Duerme mejor ___ hace deporte.","desde que|desdeque",107],
+  ["que","Estoy seguro ___ el examen es el jueves.","de que|que",112],
+  ["ver","Ayer yo ___ mucho aceite.","produje|producí",130],
+  ["dia","Llamó tres veces, ___ no abrieron.","mas|más",124],
+  ["con","Mira ___ ala.","esta|este",131],
+  ["pun","¿Cuál está bien puntuada? Le hablas a un agente.","Perdone, agente, ¿por dónde se sale?|Perdone agente, ¿por dónde se sale?",125],
+  ["hab","Mañana ___ varias llamadas sin contestar.","habrá|habrán",48],
+  ["porq","Quiero saber el ___ de tanta prisa.","porqué|porque|por qué",82],
+  ["homo","Tiene que ___ olvidado las llaves.","haber|a ver|haver",50],
+  ["sino","___ reservas hoy, mañana será tarde.","Si no|Sino",60],
+  ["jun","No lo hizo ___ como esperaba.","tan bien|también",115],
+  ["que","Supongo ___ mañana es fiesta.","que|de que",97],
+  ["ver","Si ___ venir, ya estaría aquí.","quisiera|querría",98],
+  ["dia","Esta vez ___ ha llegado.","sí|si",101],
+  ["con","___ contó un cuento a los niños.","Les|Le",81],
+  ["pun","Quedamos el ___ a las diez.","domingo|Domingo",114],
+  ["hab","No me extraña que ___ varias llamadas sin contestar.","haya|hayan",48],
+  ["porq","Nos explicó el ___ de su silencio.","porqué|porque|por qué",82],
+  ["homo","Vamos ___ la exposición.","a ver|haber|haver",111],
+  ["sino","No vino Ana, ___ su hermana.","sino|si no",70],
+  ["jun","El debate giró ___ los precios.","en torno a|entorno a",92],
+  ["que","Me dijo ___ han cambiado la hora.","que|de que",53],
+  ["ver","¡Niños, ___ de una vez!","callad|callar",108],
+  ["dia","A ___ no me lo ha contado.","mí|mi",80],
+  ["con","___ menos gastes, más ahorras.","Cuanto|Contra",56],
+  ["pun","Canta en ___.","italiano|Italiano",66],
+  ["hab","Mañana ___ muchas dudas en clase.","habrá|habrán",48],
+  ["porq","Nos explicó el ___ de su enfado.","porqué|porque|por qué",82],
+  ["homo","Aprendió ___ nadar.","a|ha|ah",126],
+  ["sino","No es martes, ___ miércoles.","sino|si no",70],
+  ["que","Me dijo ___ quedan pocas plazas.","que|de que",53],
+  ["ver","Los niños ___ toda la tarde.","anduvieron|andaron",132],
+  ["dia","Iremos ___ no llueve.","si|sí",128],
+  ["con","Iba detrás ___.","de mí|mío",133],
+  ["pun","Las hojas caen en ___.","otoño|Otoño",134],
+  ["hab","El lunes ___ bastantes baches en la calle.","había|habían",48],
+  ["porq","No entiendo ___ tardan tanto en contestar.","por qué|porque|porqué",49],
+  ["homo","Estaba ___ hacia casa.","yendo|llendo",135],
+  ["sino","No solo llueve, ___ hace viento.","sino que|si no que|sino",51],
+  ["que","Me di cuenta ___ quedan pocas plazas.","de que|que",93],
+  ["ver","Al final ___ todas las cajas.","cupieron|cabieron",136],
+  ["dia","No recuerdo ___ se hace.","cómo|como",105],
+  ["con","Se ___ camareros con experiencia.","buscan|busca",75],
+  ["pun","¿Cuál está bien puntuada? Le hablas a Pilar.","Adiós, Pilar.|Adiós Pilar.",125],
+  ["hab","El lunes ___ muchos nombres en la lista.","había|habían",48],
+  ["porq","Quiero saber el ___ de aquel retraso.","porqué|porque|por qué",82],
+  ["homo","Ya he ___ la cena.","hecho|echo",91],
+  ["sino","No estaba enfadado, ___ cansado.","sino|si no",70],
+  ["que","He oído ___ han cambiado la hora.","que|de que",137],
+  ["ver","Ayer ella ___ la furgoneta.","condujo|condució",138],
+  ["dia","Dime ___ te lo contó.","quién|quien",139],
+  ["con","___ puso falta a tres alumnos.","Les|Le",81],
+  ["pun","El curso empieza en ___.","septiembre|Septiembre",47],
+  ["hab","Normalmente ___ tres controles en la carretera.","suele haber|suelen haber",67],
+  ["porq","Nos explicó el ___ de aquel retraso.","porqué|porque|por qué",82],
+  ["homo","Deja la mochila ___.","ahí|hay|ay",102],
+  ["sino","No viajan en tren, ___ en autobús.","sino|si no",70],
+  ["que","Me enteré ___ mañana es fiesta.","de que|que",78],
+  ["ver","Las luces ___ a los insectos.","atrajeron|atrajieron",140],
+  ["dia","Espero que me ___ permiso.","dé|de",84],
+  ["con","Mira ___ arma.","esta|este",141],
+  ["pun","¿Cuál está bien puntuada? Le hablas a unos chicos.","Ánimo, chicos.|Ánimo chicos.",125],
+  ["hab","No me extraña que ___ tres controles en la carretera.","haya|hayan",48],
+  ["porq","Pregúntale ___ suspendieron el acto.","por qué|porque|porqué",49],
+  ["homo","Ya he ___ el trabajo.","hecho|echo",91],
+  ["sino","No me llamó, ___ me escribió.","sino que|si no que|sino",51],
+  ["que","Estoy seguro ___ el plazo acaba hoy.","de que|que",112],
+  ["ver","Ayer ella ___ al público.","sedujo|sedució",142],
+  ["dia","¡Uf, ___ frío hace!","qué|que",143],
+  ["con","___ envió el recibo a los clientes.","Les|Le",81],
+  ["pun","Nieva mucho en ___.","enero|Enero",47],
+  ["hab","Al final ___ varios errores en el informe.","hubo|hubieron",48],
+  ["porq","No entiendo ___ se marchó tan pronto.","por qué|porque|porqué",49],
+  ["homo","Mi padre ___ una buena idea.","tuvo|tubo",95],
+  ["sino","No llegó el primero, ___ el último.","sino|si no",70],
+  ["que","Estoy convencida ___ han cambiado la hora.","de que|que",116],
+  ["ver","Anoche ___ muy tarde.","llegaste|llegastes",54],
+  ["dia","Entrena ___ estando de vacaciones.","aun|aún",99],
+  ["con","___ pedí a mis primos que vinieran.","Les|Le",81],
+  ["pun","Mi prima habla ___.","francés|Francés",66],
+  ["hab","Normalmente ___ demasiadas sillas en la sala.","suele haber|suelen haber",67],
+  ["porq","No entiendo ___ ha subido el precio.","por qué|porque|porqué",49],
+  ["homo","Si quieres, te ___ otra ración.","echo|hecho",69],
+  ["sino","No vive en Madrid, ___ en Toledo.","sino|si no",70],
+  ["que","Me acuerdo ___ el ascensor no funciona.","de que|que",104],
+  ["ver","¡Vosotros, ___ por esa puerta!","salid|salir",108],
+  ["dia","¿Quieres ___ o café?","té|te",144],
+  ["con","A Lucía ___ dieron el alta.","le|la",89],
+  ["pun","Nos vemos el ___ por la tarde.","miércoles|Miércoles",114],
+  ["hab","Este año ___ demasiadas sillas en la sala.","ha habido|han habido",48],
+  ["porq","Ese es el motivo ___ cerraron la carretera.","por que|porqué|por qué",122],
+  ["homo","Marta ___ vuelto a casa.","ha|a|ah",76],
+  ["sino","No lo hizo por dinero, ___ por amistad.","sino|si no",70],
+  ["que","Me enteré ___ quedan pocas plazas.","de que|que",78],
+  ["ver","Si ___ la verdad, todos la creerían.","dijera|diría",98],
+  ["dia","No ___ nadar.","sé|se",145],
+  ["con","El balón pasó por encima ___.","de mí|mío",146],
+  ["pun","¿Cuál está bien puntuada? Le hablas a un doctor.","Hola, buenos días, doctor.|Hola buenos días doctor.",125],
+  ["hab","Al final ___ demasiadas sillas en la sala.","hubo|hubieron",48],
+  ["porq","Ese es el motivo ___ se marchó tan pronto.","por que|porqué|por qué",122],
+  ["homo","He ___ una siesta.","echado|hechado",147],
+  ["sino","___ hay plazas, probaremos otro día.","Si no|Sino",60],
+  ["que","Me olvidé ___ la tienda cierra a las ocho.","de que|que",148],
+  ["ver","¡Vosotros, ___ del suelo!","levantaos|levantaros",87],
+  ["dia","Dime ___ aparcaste.","dónde|donde",74],
+  ["con","Trabaja lejos ___.","de mí|mío",149],
+  ["pun","La nieve llega en ___.","invierno|Invierno",134],
+  ["hab","Normalmente ___ bastantes baches en la calle.","suele haber|suelen haber",67],
+  ["porq","No entiendo ___ se retrasa el tren.","por qué|porque|porqué",49],
+  ["homo","Vamos ___ a los abuelos.","a ver|haber|haver",111],
+  ["sino","___ firmas el impreso, no vale.","Si no|Sino",60],
+  ["que","Supongo ___ han cambiado la hora.","que|de que",97],
+  ["ver","Ayer ellos ___ la furgoneta.","condujeron|condujieron|conducieron",138],
+  ["dia","Confía en ___.","mí|mi",80],
+  ["con","Se ___ a los vecinos.","evacuó|evacuaron",113],
+  ["pun","Hace frío en ___.","noviembre|Noviembre",47],
+  ["hab","No me extraña que ___ varios heridos en el accidente.","haya|hayan",48],
+  ["porq","Pregúntale ___ cambiaron la fecha.","por qué|porque|porqué",49],
+  ["homo","Tiene que ___ dormido poco.","haber|a ver|haver",50],
+  ["sino","No bajó el precio, ___ lo subió.","sino que|si no que|sino",51],
+  ["que","Me olvidé ___ el plazo acaba hoy.","de que|que",148],
+  ["ver","Nunca me lo ___.","dijiste|dijistes",54],
+  ["dia","Llama a ___ hermano.","tu|tú",150],
+  ["con","El ancla quedó ___.","enganchada|enganchado",151],
+  ["pun","La empresa es ___.","catalana|Catalana",57],
+  ["hab","Normalmente ___ muchas dudas en clase.","suele haber|suelen haber",67],
+  ["porq","Volvimos pronto ___ estábamos cansados.","porque|por qué|porqué",58],
+  ["homo","La lluvia ___ parado.","ha|a|ah",76],
+  ["sino","___ te das prisa, perderás el autobús.","Si no|Sino",60],
+  ["que","Estoy convencida ___ falta una firma.","de que|que",116],
+  ["ver","¡Chicas, ___ ya!","entrad|entrar",108],
+  ["dia","El colegio ___ estudié ha cerrado.","donde|dónde",152],
+  ["con","Mira ___ área.","esta|este",153],
+  ["pun","¿Cuál está bien puntuada? Le hablas a Marta.","Gracias, Marta.|Gracias Marta.",125],
+  ["hab","Mañana ___ tres controles en la carretera.","habrá|habrán",48],
+  ["porq","Lo eligieron ___ tenía más experiencia.","porque|por qué|porqué",58],
+  ["homo","El banco ___ cerrado antes.","ha|a|ah",76],
+  ["sino","No lo tiró, ___ lo regaló.","sino que|si no que|sino",51],
+  ["que","He oído ___ mañana es fiesta.","que|de que",137],
+  ["ver","Ayer ella ___ mucho aceite.","produjo|produció",130],
+  ["dia","No sé ___ ha llamado.","quién|quien",139],
+  ["con","Se ___ móviles.","reparan|repara",75],
+  ["pun","El plazo vence en ___.","diciembre|Diciembre",47],
+  ["hab","Este año ___ bastantes baches en la calle.","ha habido|han habido",48],
+  ["porq","Nos explicó el ___ de la subida.","porqué|porque|por qué",82],
+  ["homo","He ___ el cerrojo.","echado|hechado",147],
+  ["sino","___ me avisas, no podré ayudarte.","Si no|Sino",60],
+  ["que","Estoy convencida ___ el ascensor no funciona.","de que|que",116],
+  ["ver","¿No ___ la señal?","viste|vistes",54],
+  ["dia","Ha llamado ___ jefe.","mi|mí",154],
+  ["con","El área quedó ___.","cerrada|cerrado",155],
+  ["pun","¿Cuál está bien puntuada? Trata sobre los vecinos.","Los vecinos del tercer piso protestaron por el ruido.|Los vecinos del tercer piso, protestaron por el ruido.",110],
+  ["hab","Mañana ___ muchos nombres en la lista.","habrá|habrán",48],
+  ["porq","Nos explicó el ___ de tanta prisa.","porqué|porque|por qué",82],
+  ["homo","Deja las llaves ___.","ahí|hay|ay",102],
+  ["sino","___ te gusta, puedes devolverlo.","Si no|Sino",60],
+  ["que","Me acuerdo ___ la tienda cierra a las ocho.","de que|que",104],
+  ["ver","¡Vosotros, ___ la verdad!","decid|decir",108],
+  ["dia","Aquí ___ vive bien.","se|sé",156],
+  ["con","Mira ___ hacha.","esta|este",157],
+  ["pun","¿Cuál está bien puntuada? Trata sobre los niños.","Los niños que juegan en el parque son mis primos.|Los niños que juegan en el parque, son mis primos.",110],
+  ["hab","___ muchos años que se conocen.","Hace|Hacen",90],
+  ["porq","Pregúntale ___ no funciona el ascensor.","por qué|porque|porqué",49],
+  ["homo","Vamos ___ quién gana.","a ver|haber|haver",111],
+  ["sino","No discutió, ___ se marchó en silencio.","sino que|si no que|sino",51],
+  ["que","Pienso ___ el examen es el jueves.","que|de que",62],
+  ["ver","Ayer ellos ___ la respuesta.","dedujeron|dedujieron|deducieron",79],
+  ["dia","Se acordó de ___.","mí|mi",80],
+  ["con","A la jefa ___ pedí el día libre.","le|la",89],
+  ["pun","¿Cuál está bien puntuada? Trata sobre la profesora.","La profesora de matemáticas de mi hija se jubila este año.|La profesora de matemáticas de mi hija, se jubila este año.",110],
+  ["hab","Al final ___ varias llamadas sin contestar.","hubo|hubieron",48],
+  ["porq","Quiero saber el ___ de su renuncia.","porqué|porque|por qué",82],
+  ["homo","Vamos ___ qué dice el médico.","a ver|haber|haver",111],
+  ["sino","No es un consejo, ___ una orden.","sino|si no",70],
+  ["que","Pienso ___ mañana es fiesta.","que|de que",62],
+  ["ver","Los expertos ___ la tormenta.","predijeron|predijieron",140],
+  ["dia","He perdido ___ cartera.","mi|mí",154],
+  ["con","___ más lo pienso, menos lo entiendo.","Cuanto|Contra",56],
+  ["pun","¿Cuál está bien puntuada? Trata sobre el perro.","El perro de mis vecinos ladra toda la noche.|El perro de mis vecinos, ladra toda la noche.",110],
+  ["hab","___ dos meses que no hablaban.","Hacía|Hacían",90],
+  ["porq","Cogimos un taxi ___ íbamos con prisa.","porque|por qué|porqué",58],
+  ["homo","El jarrón se ___ al suelo.","cayó|calló",158],
+  ["sino","___ bebes agua, te dolerá la cabeza.","Si no|Sino",60],
+  ["que","Creo ___ mañana es fiesta.","que|de que",86],
+  ["ver","Mis tíos ___ regalos.","trajeron|trajieron",140],
+  ["dia","Ya lo ___.","sé|se",145],
+  ["con","Se ___ clases de inglés.","dan|da",75],
+  ["pun","Da clases de ___.","árabe|Árabe",66],
+  ["hab","Creo que ___ muchas dudas en clase.","puede haber|pueden haber",67],
+  ["porq","No entiendo ___ cerraron la carretera.","por qué|porque|porqué",49],
+  ["homo","Si quieres, te ___ una carrera.","echo|hecho",69],
+  ["sino","___ encuentras la llave, llama al portero.","Si no|Sino",60],
+  ["que","Me contaron ___ el examen es el jueves.","que|de que",72],
+  ["ver","¡Chicos, ___ aquí!","venid|venir",108],
+  ["dia","Dime ___ te viene bien.","cuándo|cuando",118],
+  ["con","El aula estaba ___.","vacía|vacío",159],
+  ["pun","Abren la piscina en ___.","verano|Verano",134],
+  ["hab","Al final ___ muchos turistas en la playa.","hubo|hubieron",48],
+  ["porq","Abrí la ventana ___ hacía calor.","porque|por qué|porqué",58],
+  ["homo","El herido se ___ fuera de peligro.","halla|haya|aya",59],
+  ["sino","___ tienes entrada, no te dejarán pasar.","Si no|Sino",60],
+  ["que","Me di cuenta ___ han cambiado la hora.","de que|que",93],
+  ["ver","Eso no ___ a nadie.","satisfaría|satisfacería",160],
+  ["dia","Solo ___ que no vino.","sé|se",145],
+  ["con","Se ___ bicis usadas.","venden|vende",75],
+  ["pun","La reunión es el ___.","lunes|Lunes",114],
+  ["hab","Normalmente ___ muchos nombres en la lista.","suele haber|suelen haber",67],
+  ["porq","¿___ discuten tanto?","Por qué|Porque|Porqué",68],
+  ["homo","Mi padre ___ que volver.","tuvo|tubo",95],
+  ["sino","No es médico, ___ enfermero.","sino|si no",70],
+  ["que","Me dijo ___ el plazo acaba hoy.","que|de que",53],
+  ["ver","Ayer yo ___ el contrato.","traduje|traducí",100],
+  ["dia","Dime ___ vienes.","si|sí",128],
+  ["con","El acta está ___.","firmada|firmado",161],
+  ["pun","Se apuntó a ___.","ruso|Ruso",66],
+  ["hab","Mañana ___ muchos coches en el aparcamiento.","habrá|habrán",48],
+  ["porq","¿___ tardan tanto en contestar?","Por qué|Porque|Porqué",68],
+  ["homo","Espero que ___ menos gente mañana.","haya|halla|haiga",85],
+  ["sino","No es una pregunta, ___ una afirmación.","sino|si no",70],
+  ["que","Me contaron ___ falta una firma.","que|de que",72],
+  ["ver","Han ___ una panadería.","abierto|abrido",63],
+  ["dia","Se sentó detrás de ___.","mí|mi",80],
+  ["con","Se ___ a los bomberos.","avisó|avisaron",113],
+  ["pun","La cocinera es ___.","andaluza|Andaluza",57],
+  ["hab","Creo que ___ bastantes baches en la calle.","puede haber|pueden haber",67],
+  ["porq","Lleva gafas ___ no ve bien de lejos.","porque|por qué|porqué",58],
+  ["homo","Espero que ___ entendido la pregunta.","haya|halla|haiga",85],
+  ["sino","No solo aprobó, ___ sacó la mejor nota.","sino que|si no que|sino",51],
+  ["que","Estoy seguro ___ han cambiado la hora.","de que|que",112],
+  ["ver","Si ___ ella, le abriría la puerta.","viniera|vendría",98],
+  ["dia","Averigua ___ es el dueño.","quién|quien",139],
+  ["con","___ mandó flores a sus tías.","Les|Le",81],
+  ["pun","¿Cuál está bien puntuada? Le hablas a tu padre.","Feliz cumpleaños, papá.|Feliz cumpleaños papá.",125],
+  ["hab","Este año ___ tres controles en la carretera.","ha habido|han habido",48],
+  ["porq","Apagué la tele ___ no me dejaba estudiar.","porque|por qué|porqué",58],
+  ["homo","El periodista ___ el secreto.","reveló|rebeló",162],
+  ["sino","___ llegas a tiempo, empezamos sin ti.","Si no|Sino",60],
+  ["que","Me olvidé ___ han cambiado la hora.","de que|que",148],
+  ["ver","Si ___ llovido, no habríamos salido.","hubiera|habría",98],
+  ["dia","Pregúntale ___ necesita.","qué|que",143],
+  ["con","___ hizo una foto a los novios.","Les|Le",81],
+  ["pun","Los almendros florecen en ___.","primavera|Primavera",134],
+  ["hab","Mañana ___ bastantes baches en la calle.","habrá|habrán",48],
+  ["porq","Nos explicó el ___ de su renuncia.","porqué|porque|por qué",82],
+  ["homo","Tiene que ___ perdido el tren.","haber|a ver|haver",50],
+  ["sino","No se durmió, ___ cerró los ojos.","sino que|si no que|sino",51],
+  ["que","Creo ___ quedan pocas plazas.","que|de que",86],
+  ["ver","Ayer ellos ___ el contrato.","tradujeron|tradujieron|traducieron",100],
+  ["dia","No he terminado ___.","aún|aun",121],
+  ["con","Mira ___ agua.","esta|este",163],
+  ["pun","El menú está en ___.","chino|Chino",66],
+  ["hab","Normalmente ___ varias llamadas sin contestar.","suele haber|suelen haber",67],
+  ["porq","Quiero saber el ___ de tantas preguntas.","porqué|porque|por qué",82],
+  ["homo","Espero que ___ entradas todavía.","haya|halla|haiga",85],
+  ["sino","No busca fama, ___ tranquilidad.","sino|si no",70],
+  ["que","He oído ___ el examen es el jueves.","que|de que",137],
+  ["ver","El hielo se ha ___.","deshecho|deshacido",63],
+  ["dia","Se enfrió el ___.","té|te",144],
+  ["con","A mi madre ___ duele la espalda.","le|la",89],
+  ["pun","Tengo una amiga ___.","gallega|Gallega",57],
+  ["hab","Creo que ___ demasiadas sillas en la sala.","puede haber|pueden haber",67],
+  ["porq","Ese es el motivo ___ dejó el trabajo.","por que|porqué|por qué",122],
+  ["homo","La cueva se ___ a dos kilómetros.","halla|haya|aya",59],
+  ["sino","No fue un accidente, ___ un descuido.","sino|si no",70],
+  ["que","He oído ___ el ascensor no funciona.","que|de que",137],
+  ["ver","¡Niños, ___ al autobús!","subid|subir",108],
+  ["dia","La casa ___ nací ya no existe.","donde|dónde",152],
+  ["con","A tu hermana ___ dije la verdad.","le|la",89],
+  ["pun","¿Cuál está bien puntuada? Trata sobre las obras.","Las obras de la calle principal terminan en marzo.|Las obras de la calle principal, terminan en marzo.",110],
+  ["hab","Este año ___ muchos nombres en la lista.","ha habido|han habido",48],
+  ["porq","Quiero saber el ___ de su silencio.","porqué|porque|por qué",82],
+  ["homo","He ___ la carta al buzón.","echado|hechado",147],
+  ["que","Pienso ___ la tienda cierra a las ocho.","que|de que",62],
+  ["ver","¡Niños, ___ despacio!","comed|comer",108],
+  ["dia","Bien ___ que tienes razón.","sé|se",145],
+  ["con","Se ___ a los candidatos.","entrevistó|entrevistaron",113],
+  ["pun","¿Cuál está bien puntuada? Trata sobre el informe.","El informe que entregaste ayer tiene dos errores.|El informe que entregaste ayer, tiene dos errores.",110],
+  ["hab","Creo que ___ varios errores en el informe.","puede haber|pueden haber",67],
+  ["porq","Está contenta ___ ha aprobado.","porque|por qué|porqué",58],
+  ["homo","Saltó la ___ del jardín.","valla|vaya|baya",164],
+  ["que","Estoy convencida ___ quedan pocas plazas.","de que|que",116],
+  ["ver","Yo no ___ en ese hueco.","quepo|cabo",165],
+  ["dia","No sé ___ volverá.","cuándo|cuando",118],
+  ["con","El ala quedó ___.","rota|roto",166],
+  ["pun","La feria es en ___.","mayo|Mayo",47],
+  ["hab","Normalmente ___ muchos coches en el aparcamiento.","suele haber|suelen haber",67],
+  ["porq","Pregúntale ___ rechazaron su solicitud.","por qué|porque|porqué",49],
+  ["homo","Tiene que ___ sitio para todos.","haber|a ver|haver",50],
+  ["que","Me di cuenta ___ la tienda cierra a las ocho.","de que|que",93],
+  ["ver","Ayer ellos ___ la velocidad.","redujeron|redujieron|reducieron",167],
+  ["dia","Te presento a ___ madre.","mi|mí",154],
+  ["con","___ más practiques, mejor te saldrá.","Cuanto|Contra",56],
+  ["pun","El ___ hay partido.","sábado|Sábado",114],
+  ["hab","El lunes ___ muchos coches en el aparcamiento.","había|habían",48],
+  ["porq","No entiendo ___ rechazaron su solicitud.","por qué|porque|porqué",49],
+  ["homo","En la mesa ___ pan y queso.","hay|ahí|ay",106],
+  ["que","He oído ___ la tienda cierra a las ocho.","que|de que",137],
+  ["ver","Todavía no han ___.","vuelto|volvido",63],
+  ["dia","Pídele que te ___ la vez.","dé|de",84],
+  ["con","Se ___ clases de guitarra.","ofrecen|ofrece",75],
+  ["pun","El ___ cierran a las dos.","jueves|Jueves",114],
+  ["hab","Este año ___ largas colas en la entrada.","ha habido|han habido",48],
+  ["porq","¿___ se retrasa el tren?","Por qué|Porque|Porqué",68],
+  ["homo","Deja los libros ___.","ahí|hay|ay",102],
+  ["que","Me contaron ___ han cambiado la hora.","que|de que",72],
+  ["ver","Busca una bolsa en la que ___ todo.","quepa|caba",168],
+  ["dia","El vaso ___ ha roto.","se|sé",156],
+  ["con","Mira ___ acta.","esta|este",169],
+  ["pun","Llueve a menudo en ___.","abril|Abril",47],
+  ["hab","Este año ___ varios errores en el informe.","ha habido|han habido",48],
+  ["porq","¿___ cerraron la carretera?","Por qué|Porque|Porqué",68],
+  ["homo","El arándano es una ___.","baya|valla|vaya",170],
+  ["que","Supongo ___ falta una firma.","que|de que",97],
+  ["ver","Ayer yo ___ la furgoneta.","conduje|conducí",138],
+  ["dia","Si ___ quieres, vamos.","tú|tu",94],
+  ["con","A la vecina ___ pusieron una multa.","le|la",89],
+  ["pun","El carnaval cae en ___.","febrero|Febrero",47],
+  ["hab","Al final ___ muchas dudas en clase.","hubo|hubieron",48],
+  ["porq","¿___ se marchó tan pronto?","Por qué|Porque|Porqué",68],
+  ["homo","Nadie ___ dicho nada.","ha|a|ah",76],
+  ["que","Estoy convencida ___ la tienda cierra a las ocho.","de que|que",116],
+  ["ver","¡Chicos, ___ qué bonito!","mirad|mirar",108],
+  ["dia","Lo ha hecho ___ solo.","él|el",88],
+  ["con","Aparcó enfrente ___.","de mí|mío",171],
+  ["hab","No me extraña que ___ muchos coches en el aparcamiento.","haya|hayan",48],
+  ["porq","Quiero saber el ___ de la subida.","porqué|porque|por qué",82],
+  ["homo","Se ha roto el ___ del desagüe.","tubo|tuvo",172],
+  ["que","Estoy convencida ___ mañana es fiesta.","de que|que",116],
+  ["ver","¿Lo ___ tú?","trajiste|trajistes",54],
+  ["dia","Cuida ___ espalda.","tu|tú",150],
+  ["con","A la abuela ___ gusta el café.","le|la",89],
+  ["hab","No me extraña que ___ bastantes baches en la calle.","haya|hayan",48],
+  ["porq","Pregúntale ___ se marchó tan pronto.","por qué|porque|porqué",49],
+  ["homo","Ayuda ___ tu hermano.","a|ha|ah",126],
+  ["que","He oído ___ quedan pocas plazas.","que|de que",137],
+  ["ver","Me ___ una postal preciosa.","escribiste|escribistes",54],
+  ["dia","Pregúntaselo a ___.","él|el",88],
+  ["con","Se ___ a los ladrones.","detuvo|detuvieron",113],
+  ["hab","No me extraña que ___ muchas dudas en clase.","haya|hayan",48],
+  ["porq","No entiendo ___ discuten tanto.","por qué|porque|porqué",49],
+  ["homo","En la mesa ___ migas.","hay|ahí|ay",106],
+  ["que","Creo ___ la tienda cierra a las ocho.","que|de que",86],
+  ["ver","Si ___ en casa, lo habría visto.","estuviera|estaría",98],
+  ["dia","Es alto ___ su padre.","como|cómo",173],
+  ["con","El arma estaba ___.","cargada|cargado",174],
+  ["hab","Este año ___ muchas dudas en clase.","ha habido|han habido",48],
+  ["porq","Nos explicó el ___ de ese cambio.","porqué|porque|por qué",82],
+  ["homo","Si quieres, te ___ más café.","echo|hecho",69],
+  ["que","Me contaron ___ el plazo acaba hoy.","que|de que",72],
+  ["ver","¡Compañeros, ___ con atención!","escuchad|escuchar",108],
+  ["dia","Explícale ___ llegar.","cómo|como",105],
+  ["con","Se sentó delante ___.","de mí|mío",175],
+  ["hab","Este año ___ varios heridos en el accidente.","ha habido|han habido",48],
+  ["porq","Nos explicó el ___ de tantas preguntas.","porqué|porque|por qué",82],
+  ["homo","Espero que ___ alguien en casa.","haya|halla|haiga",85],
+  ["que","Me acuerdo ___ mañana es fiesta.","de que|que",104],
+  ["ver","Ya te lo he ___.","dicho|decido",63],
+  ["dia","Entre ___ y yo lo haremos, así que saldremos juntos.","tú|tu",94],
+  ["con","Se ___ copias de llaves.","hacen|hace",75],
+  ["hab","Al final ___ largas colas en la entrada.","hubo|hubieron",48],
+  ["porq","Pregúntale ___ ha subido el precio.","por qué|porque|porqué",49],
+  ["homo","En la mesa ___ una lámpara.","hay|ahí|ay",106],
+  ["que","Me olvidé ___ mañana es fiesta.","de que|que",148],
+  ["ver","¿Dónde ___ el domingo?","comiste|comistes",54],
+  ["dia","Necesito ___ tiempo.","más|mas",55],
+  ["con","___ más corre, más se cansa.","Cuanto|Contra",56],
+  ["hab","Al final ___ muchos coches en el aparcamiento.","hubo|hubieron",48],
+  ["porq","No entiendo ___ cambiaron la fecha.","por qué|porque|porqué",49],
+  ["homo","He ___ un vistazo al informe.","echado|hechado",147],
+  ["que","Me enteré ___ el plazo acaba hoy.","de que|que",78],
+  ["ver","Me pidió que ___ más despacio.","anduviera|andara",176],
+  ["dia","Dime ___ te llamas.","cómo|como",105],
+  ["con","Se ___ tarjetas.","aceptan|acepta",75],
+  ["hab","___ muchos días que no salía.","Hacía|Hacían",90],
+  ["porq","¿___ cambiaron la fecha?","Por qué|Porque|Porqué",68],
+  ["homo","Tiene que ___ salido muy temprano.","haber|a ver|haver",50],
+  ["que","Creo ___ falta una firma.","que|de que",86],
+  ["ver","El parte ___ lluvias.","prevé|preveé",177],
+  ["dia","Fui con ___ al cine.","él|el",88],
+  ["con","Se ___ mascotas.","admiten|admite",75],
+  ["hab","Al final ___ bastantes baches en la calle.","hubo|hubieron",48],
+  ["porq","Ese es el motivo ___ suspendieron el acto.","por que|porqué|por qué",122],
+  ["homo","Si quieres, te ___ un cable.","echo|hecho",69],
+  ["que","Me acuerdo ___ falta una firma.","de que|que",104],
+  ["ver","Ya he ___ la mesa.","puesto|ponido",63],
+  ["dia","Eso lo sabes ___ mejor que nadie.","tú|tu",94],
+  ["con","___ antes salgas, mejor.","Cuanto|Contra",56],
+  ["hab","Normalmente ___ largas colas en la entrada.","suele haber|suelen haber",67],
+  ["porq","Pregúntale ___ han cerrado la piscina.","por qué|porque|porqué",49],
+  ["homo","Deja el paraguas ___.","ahí|hay|ay",102],
+  ["que","Estoy seguro ___ el ascensor no funciona.","de que|que",112],
+  ["ver","El castillo se ___ sobre la colina.","yergue|ergue",178],
+  ["dia","No ___ dónde vive.","sé|se",145],
+  ["con","Mira ___ águila.","esta|este",179],
+  ["hab","Mañana ___ varios heridos en el accidente.","habrá|habrán",48],
+  ["porq","¿___ rechazaron su solicitud?","Por qué|Porque|Porqué",68],
+  ["homo","El pueblo se ___ contra el rey.","rebeló|reveló",180],
+  ["que","Me di cuenta ___ mañana es fiesta.","de que|que",93],
+  ["ver","La nieve ha ___ el camino.","cubierto|cubrido",63],
+  ["dia","Ya ___ lo conté ayer.","se|sé",156],
+  ["con","___ di las gracias a los vecinos.","Les|Le",81],
+  ["hab","El lunes ___ tres controles en la carretera.","había|habían",48],
+  ["porq","Ese es el motivo ___ cambiaron la fecha.","por que|porqué|por qué",122],
+  ["homo","Mi padre ___ fiebre toda la noche.","tuvo|tubo",95],
+  ["que","Creo ___ el ascensor no funciona.","que|de que",86],
+  ["ver","Ayer yo ___ al público.","seduje|seducí",142],
+  ["dia","Tomamos un ___ verde.","té|te",144],
+  ["con","Mira ___ ancla.","esta|este",181],
+  ["hab","El lunes ___ muchos turistas en la playa.","había|habían",48],
+  ["porq","¿___ suspendieron el acto?","Por qué|Porque|Porqué",68],
+  ["homo","He ___ agua a las plantas.","echado|hechado",147],
+  ["que","Me dijo ___ la tienda cierra a las ocho.","que|de que",53],
+  ["ver","Ayer yo ___ la velocidad.","reduje|reducí",167],
+  ["dia","Sonrió ___ la vio.","cuando|cuándo",64],
+  ["con","El agua está ___.","limpia|limpio",182],
+  ["hab","Mañana ___ muchos turistas en la playa.","habrá|habrán",48],
+  ["porq","Se quedó en casa ___ tenía fiebre.","porque|por qué|porqué",58],
+  ["homo","Vamos ___ si hay suerte.","a ver|haber|haver",111],
+  ["que","Me enteré ___ han cambiado la hora.","de que|que",78],
+  ["ver","Ayer ellos ___ la tarjeta.","introdujeron|introdujieron|introducieron",120],
+  ["dia","Me gusta ___ idea.","tu|tú",150],
+  ["con","Se ___ a los campeones.","recibió|recibieron",113],
+  ["hab","El lunes ___ varios heridos en el accidente.","había|habían",48],
+  ["porq","Pregúntale ___ se retrasa el tren.","por qué|porque|porqué",49],
+  ["homo","Se me ___ olvidado.","ha|a|ah",76],
+  ["que","Me olvidé ___ quedan pocas plazas.","de que|que",148],
+  ["ver","Si ___ ahora, llegaría a tiempo.","saliera|saldría",98],
+  ["dia","No sé ___ comprarlo.","si|sí",128],
+  ["hab","Mañana ___ pocas plazas en el curso.","habrá|habrán",48],
+  ["porq","No entiendo ___ huele a quemado.","por qué|porque|porqué",49],
+  ["homo","El público ___ al empezar la obra.","calló|cayó",183],
+  ["que","Me olvidé ___ el ascensor no funciona.","de que|que",148],
+  ["ver","El pirata ___ su suerte.","maldijo|maldeció",184],
+  ["dia","Lo buscaron, ___ no apareció.","mas|más",124],
+  ["hab","No me extraña que ___ muchos nombres en la lista.","haya|hayan",48],
+  ["porq","No entiendo ___ no funciona el ascensor.","por qué|porque|porqué",49],
+  ["homo","Van ___ cenar fuera.","a|ha|ah",126],
+  ["que","Pienso ___ el plazo acaba hoy.","que|de que",62],
+  ["ver","¿Por fin ___ al dentista?","fuiste|fuistes",54],
+  ["dia","Averigua ___ vive.","dónde|donde",74],
+  ["hab","___ cinco minutos que ha empezado.","Hace|Hacen",90],
+  ["homo","Se ha roto el ___ de escape.","tubo|tuvo",172],
+  ["que","Me acuerdo ___ quedan pocas plazas.","de que|que",104],
+  ["ver","Si ___ reservado, tendríamos mesa.","hubiéramos|habríamos",98],
+  ["dia","Duerme ___ un tronco.","como|cómo",173],
+  ["hab","___ unos minutos que había llegado.","Hacía|Hacían",90],
+  ["homo","¡___ sorpresa nos has dado!","Vaya|Valla|Baya",185],
+  ["que","Creo ___ han cambiado la hora.","que|de que",86],
+  ["ver","Los vecinos no ___ nada.","dijeron|dijieron",140],
+  ["dia","Compra una caja de ___.","té|te",144],
+  ["hab","Creo que ___ varias llamadas sin contestar.","puede haber|pueden haber",67],
+  ["homo","Mi padre ___ mucha suerte.","tuvo|tubo",95],
+  ["que","Me dijo ___ falta una firma.","que|de que",53],
+  ["ver","Han ___ una cueva.","descubierto|descubrido",63],
+  ["dia","Has sido ___.","tú|tu",94],
+  ["hab","Creo que ___ muchos nombres en la lista.","puede haber|pueden haber",67],
+  ["homo","Se ha roto el ___ de la lavadora.","tubo|tuvo",172],
+  ["que","He oído ___ el plazo acaba hoy.","que|de que",137],
+  ["ver","El testigo se ___.","contradijo|contradeció",186],
+  ["dia","He visto a ___ vecina.","tu|tú",150],
+  ["hab","Mañana ___ varios errores en el informe.","habrá|habrán",48],
+  ["homo","Esperamos ___ Lucía.","a|ha|ah",126],
+  ["que","Me enteré ___ la tienda cierra a las ocho.","de que|que",78],
+  ["ver","Ayer ella ___ la velocidad.","redujo|redució",167],
+  ["dia","Ella ___ lo sabía.","sí|si",101],
+  ["hab","___ unas horas que se fue.","Hace|Hacen",90],
+  ["homo","Ya he ___ la compra.","hecho|echo",91],
+  ["que","Me di cuenta ___ el ascensor no funciona.","de que|que",93],
+  ["ver","Los ruidos me ___.","distrajeron|distrajieron",140],
+  ["dia","Blanco ___ la nieve.","como|cómo",173],
+  ["hab","No me extraña que ___ varios errores en el informe.","haya|hayan",48],
+  ["homo","He ___ sal a la sopa.","echado|hechado",147],
+  ["que","Pienso ___ quedan pocas plazas.","que|de que",62],
+  ["ver","He ___ dos cartas.","escrito|escribido",63],
+  ["dia","Dile que ___ las gracias.","dé|de",84],
+  ["hab","Mañana ___ largas colas en la entrada.","habrá|habrán",48],
+  ["homo","En la mesa ___ una carta para ti.","hay|ahí|ay",106],
+  ["que","Supongo ___ la tienda cierra a las ocho.","que|de que",97],
+  ["ver","He ___ el libro.","devuelto|devolvido",63],
+  ["dia","Trabaja ___ conductor.","como|cómo",173],
+  ["hab","Creo que ___ largas colas en la entrada.","puede haber|pueden haber",67],
+  ["homo","Vamos ___ si queda pan.","a ver|haber|haver",111],
+  ["que","Creo ___ el examen es el jueves.","que|de que",86],
+  ["ver","Ayer ellos ___ mucho aceite.","produjeron|produjieron|producieron",130],
+  ["dia","No lo haría ni ___ pagándome.","aun|aún",99],
+  ["hab","No me extraña que ___ pocas plazas en el curso.","haya|hayan",48],
+  ["homo","El pueblo se ___ en un valle.","halla|haya|aya",59],
+  ["que","Pienso ___ han cambiado la hora.","que|de que",62],
+  ["ver","Ayer ella ___ la tarjeta.","introdujo|introdució",120],
+  ["dia","El café ___ está caliente.","aún|aun",121],
+  ["hab","___ dos semanas que terminó el curso.","Hace|Hacen",90],
+  ["homo","Tiene que ___ algún error.","haber|a ver|haver",50],
+  ["que","Me olvidé ___ falta una firma.","de que|que",148],
+  ["ver","El cliente ha quedado ___.","satisfecho|satisfacido",187],
+  ["dia","Mi abuela ___ levanta temprano.","se|sé",156],
+  ["hab","___ varios años que no nevaba.","Hacía|Hacían",90],
+  ["homo","Dile que ___ al médico.","vaya|valla|baya",188],
+  ["que","Estoy convencida ___ el examen es el jueves.","de que|que",116],
+  ["ver","¿A quién ___?","llamaste|llamastes",54],
+  ["dia","Ponme un poco ___.","más|mas",55],
+  ["hab","Al final ___ pocas plazas en el curso.","hubo|hubieron",48],
+  ["homo","Mi padre ___ un perro de niño.","tuvo|tubo",95],
+  ["que","Supongo ___ el examen es el jueves.","que|de que",97],
+  ["ver","Si ___ entrenado, habrían ganado.","hubieran|habrían",98],
+  ["dia","Saldremos ___ deje de llover.","cuando|cuándo",64],
+  ["hab","Este año ___ muchos turistas en la playa.","ha habido|han habido",48],
+  ["homo","Nadie ___ la solución del problema.","halla|haya|aya",59],
+  ["que","Estoy seguro ___ la tienda cierra a las ocho.","de que|que",112],
+  ["ver","Se ha ___ el espejo.","roto|rompido",63],
+  ["dia","No quiero que le ___ el sol.","dé|de",84],
+  ["hab","El lunes ___ muchas dudas en clase.","había|habían",48],
+  ["homo","Tiene que ___ otra salida.","haber|a ver|haver",50],
+  ["que","Me enteré ___ el ascensor no funciona.","de que|que",78],
+  ["ver","Si ___ algo, te lo diría.","supiera|sabría",98],
+  ["dia","Eres ___ más alto que él.","aún|aun",121],
+];
+
+// Frases del examen: {correcta|con falta}. Añade las nuevas al final: su posición sirve para no repetirlas.
+const FRASES_EXAMEN = `El {herido|erido} fue {evacuado|ebacuado} en {helicóptero|helicoptero} al {hospital|ospital} más cercano.
+La {investigación|investigacion} fue tan {exhaustiva|exaustiva} que {halló|alló} nuevos {indicios|indícios}.
+El {conserje|conserge} {advirtió|adbirtió} que el {garaje|garage} estaba {inundado|hinundado}.
+Fue un {homenaje|homenage} {espléndido|expléndido} y muy {emotivo|emotibo} para el {capitán|capitan}.
+El {cónyuge|cónyugue} exigió una {indemnización|indennización} {alegando|halegando} graves {perjuicios|perjuícios}.
+La {patrulla|patruya} {vigilaba|vigilava} el {embalse|enbalse} durante la {sequía|sequia}.
+El testigo {describió|descrivió} al {joven|jóven} de forma {precisa|presisa} y sin {exagerar|exhagerar}.
+Su {objeción|objección} fue {breve|brebe}, pero {sembró|senbró} dudas en la {comisión|comición}.
+El {huracán|huracan} {arrasó|arrazó} varias {viviendas|vibiendas} en la {bahía|baía}.
+Los {jóvenes|jovenes} {recogieron|recojieron} la {basura|vasura} del {jardín|jardin}.
+El {examen|exámen} exige {reflexión|reflección}, {disciplina|diciplina} y mucha {constancia|constansia}.
+Se {abalanzó|avalanzó} sobre el {ladrón|ladron} con una {agilidad|ajilidad} {increíble|increible}.
+El {régimen|regimen} {prohibía|proibía} {exhibir|exibir} cualquier {símbolo|simbolo}.
+La {hemorragia|hemorrajia} le {provocó|probocó} un {desvanecimiento|desbanecimiento} en plena {excursión|escursión}.
+Fue un {viaje|viage} largo, con {averías|aberías}, {huelgas|uelgas} y {retrasos|retrazos}.
+La {vejez|vejés} no le {impidió|inpidió} {subir|suvir} cada día a la {azotea|asotea}.
+El {concejal|conzejal} {aprobó|aprovó} una {subvención|subención} para {rehabilitar|reabilitar} la plaza.
+Se {hirió|irió} en la {rodilla|rodiya} al {tropezar|tropesar} con un {adoquín|adoquin}.
+Los {huéspedes|huespedes} {hallaron|allaron} el {equipaje|equipage} en el {vestíbulo|bestíbulo}.
+El {cirujano|cirugano} {extrajo|estrajo} una {esquirla|exquirla} del {tobillo|tobiyo}.
+Con gran {vehemencia|vemencia}, el {orador|horador} {exhortó|exortó} a la {multitud|multitúd}.
+El {juez|jues} {absolvió|absolbió} al {acusado|hacusado} por falta de pruebas {objetivas|obgetivas}.
+La {orfandad|horfandad} y la {pobreza|pobresa} marcaron su {niñez|niñés} en el {orfanato|horfanato}.
+El {náufrago|náufrajo} {sobrevivió|sobrebivió} {bebiendo|beviendo} agua de {lluvia|yuvia}.
+Aquel {vaivén|baibén} de {opiniones|hopiniones} {acabó|acavó} en una {discusión|discución}.
+El {guion|guión} de la {película|pelicula} es {obvio|ovio} y {previsible|prebisible}.
+Puso {zanahoria|zanaoria}, {berenjena|berengena}, {jengibre|gengibre} y un poco de {vinagre|binagre}.
+El {vigía|bigía} {avistó|habistó} un {buque|vuque} entre la {neblina|nevlina}.
+Los {bomberos|bonberos} {extinguieron|estinguieron} el {incendio|insendio} antes del {amanecer|hamanecer}.
+La {profesora|profezora} {corrigió|corrijió} los {exámenes|examenes} con un {bolígrafo|volígrafo} rojo.
+La {meteorología|metereología} {prevé|preveé} {chubascos|chuvascos} y {granizo|graniso}.
+El castigo {infligido|inflingido} fue {excesivo|exsesivo}, {injusto|hinjusto} y {humillante|humiyante}.
+Su {dimisión|dimición} causó {expectación|espectación} en el {gobierno|govierno} y en la {oposición|oposisión}.
+Trabajó con {ahínco|haínco}, {eficacia|heficacia} y una {paciencia|pasiencia} {envidiable|enbidiable}.
+El {herrero|errero} {forjó|forgó} una {verja|berja} de {acero|asero}.
+Los {excursionistas|escursionistas} {atravesaron|atrabesaron} el {bosque|vosque} sin {brújula|brugula}.
+El {forense|forence} {certificó|sertificó} que la {asfixia|axfisia} fue {accidental|acidental}.
+La {ambigüedad|ambiguedad} de la {redacción|redación} {originó|orijinó} el {litigio|litijio}.
+Dejó el {abrigo|habrigo} {húmedo|umedo} {detrás|detras} del {paragüero|paraguero}.
+El {avestruz|abestruz} y el {búho|buho} son {aves|abes} {ovíparas|obíparas}.
+Su {apellido|apeyido} {proviene|probiene} de una {comarca|conmarca} {extremeña|estremeña}.
+Se {resolvió|resolbió} el {crucigrama|crusigrama} {enseguida|ensegida} y sin {ayuda|alluda}.
+El {almirante|halmirante} {ordenó|hordenó} {virar|birar} hacia {babor|vabor}.
+Hizo una {exhibición|exibición} {magistral|majistral} de {equilibrio|equilivrio} sobre el {alambre|halambre}.
+Por {higiene|ijiene}, {lávese|lábese} las manos antes de {coger|cojer} los {alimentos|halimentos}.
+Los {rehenes|reenes} fueron {liberados|liverados} tras una {tensa|tenza} {negociación|negosiación}.
+El {ejército|egército} {envió|embió} {víveres|bíveres} a la zona {devastada|debastada}.
+La {huella|uella} {coincidía|cohincidía} con la del {sospechoso|sospechozo} que {huyó|uyó}.
+Un {conductor|condutor} {ebrio|hebrio} {invadió|imvadió} el {carril|carríl} contrario.
+El {atestado|hatestado} {recoge|recoje} la {declaración|declarasión} del {acompañante|aconpañante}.
+El {arcén|arcen} estaba {cubierto|cuvierto} de {vidrios|bidrios} y {aceite|aseite}.
+Le {expidieron|espidieron} el {pasaporte|pazaporte} en la {embajada|enbajada} tras mucha {burocracia|burocrasia}.
+La {crecida|cresida} {destruyó|destrulló} {cobertizos|covertizos} y {establos|estavlos}.
+El cazador {furtivo|furtibo} {escondía|hescondía} un {jabalí|javalí} en el {zurrón|surrón}.
+La {abogada|avogada} {rebatió|revatió} cada {acusación|acusasión} con {aplomo|haplomo}.
+Los {síntomas|sintomas} son {fiebre|fievre}, {vómitos|bómitos} y {escalofríos|escalofrios}.
+El {ajedrez|agedrez} {exige|exije} {concentración|consentración} y {prudencia|prudensia}.
+Un {hábil|ábil} {estafador|extafador} {engañó|hengañó} a varios {jubilados|juvilados}.
+Se {vislumbraba|bislumbraba} una {solución|solusión} {provisional|provicional} al {conflicto|conflito}.
+El {archivo|archibo} {histórico|istórico} conserva {valiosos|baliosos} {códices|codices}.
+El {huésped|huesped} se {quejó|quegó} del {ruido|ruído} y del {servicio|serbicio}.
+El {buzo|vuzo} {emergió|emerjió} {exhausto|exausto} de la {cueva|cueba}.
+Con {excepción|exepción} del {sábado|savado}, {abrimos|habrimos} en {jornada|gornada} de tarde.
+La {conexión|conección} es {inestable|hinestable} y la {imagen|imágen} se {congela|conjela}.
+El {sargento|sarjento} {dirigió|dirijió} la {operación|hoperación} con gran {sigilo|sijilo}.
+La {cooperación|coperación} {internacional|hinternacional} {favoreció|faboreció} el {acuerdo|hacuerdo}.
+El {paisaje|paisage} {invernal|inbernal} {cautivó|cautibó} a los {viajeros|viageros}.
+El {dentífrico|dentrífico} y el {esparadrapo|esparatrapo} están en el {botiquín|votiquín} del {baño|vaño}.
+Su {carácter|caracter} {afable|hafable} y {bondadoso|vondadoso} le {abrió|habrió} muchas puertas.
+Los {caracteres|carácteres} son {ilegibles|ilejibles} en esta {versión|verción} {antigua|antígua}.
+El {herbívoro|hervívoro} {huye|uye} del {carnívoro|carníboro} por {instinto|hinstinto}.
+El {vicepresidente|bicepresidente} {aplazó|aplasó} la {reunión|reunion} {prevista|prebista}.
+Una {avería|abería} {eléctrica|electrica} {paralizó|paralisó} el {tranvía|tranbía}.
+La {viuda|biuda} {heredó|eredó} una {vajilla|bajilla} y un {joyero|jollero}.
+El equipo {venció|benció} con {holgura|olgura} gracias a su {estrategia|extrategia} {defensiva|defensiba}.
+La {erupción|erución} del {volcán|volcan} {obligó|hobligó} a {evacuar|ebacuar} la isla.
+El {acróbata|acrobata} {giraba|jiraba} en el {trapecio|trapesio} sin {arnés|arnes}.
+Es {imprescindible|imprecindible} {conservar|conserbar} el {recibo|recivo} de la {inscripción|inscrición}.
+El {gimnasio|jimnasio} {ofrece|hofrece} {boxeo|voxeo} y {natación|natasión}.
+El {ingeniero|injeniero} {revisó|rebisó} la {cubierta|cuvierta} y las {verjas|berjas} del recinto.`;
+
+// Regla de cada palabra del examen cuya falta es la tilde
+const NOTAS_EXAMEN = {"helicóptero":"Es esdrújula: siempre lleva tilde.","investigación":"Es aguda y acaba en n: lleva tilde.","indicios":"Es llana y acaba en s: no lleva tilde.","capitán":"Es aguda y acaba en n: lleva tilde.","perjuicios":"Las vocales i y u juntas forman siempre diptongo: no hay hiato que marcar.","sequía":"Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.","joven":"Es llana y acaba en n: no lleva tilde.","huracán":"Es aguda y acaba en n: lleva tilde.","jóvenes":"Es esdrújula: siempre lleva tilde.","jardín":"Es aguda y acaba en n: lleva tilde.","examen":"Es llana y acaba en n: no lleva tilde.","ladrón":"Es aguda y acaba en n: lleva tilde.","increíble":"Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.","régimen":"Es esdrújula: siempre lleva tilde.","símbolo":"Es esdrújula: siempre lleva tilde.","adoquín":"Es aguda y acaba en n: lleva tilde.","huéspedes":"Es esdrújula: siempre lleva tilde.","multitud":"Es aguda y acaba en d: no lleva tilde.","guion":"","película":"Es esdrújula: siempre lleva tilde.","exámenes":"Es esdrújula: siempre lleva tilde. El singular, examen, no la lleva.","ambigüedad":"La diéresis indica que la u suena.","detrás":"Es aguda y acaba en s: lleva tilde.","paragüero":"La diéresis indica que la u suena.","búho":"Es un hiato: la u con fuerza junto a otra vocal siempre lleva tilde.","carril":"Es aguda y acaba en l: no lleva tilde.","arcén":"Es aguda y acaba en n: lleva tilde.","síntomas":"Es esdrújula: siempre lleva tilde.","escalofríos":"Es un hiato: la i con fuerza junto a otra vocal siempre lleva tilde.","códices":"Es esdrújula: siempre lleva tilde.","huésped":"Es llana y acaba en d: lleva tilde.","ruido":"Las vocales i y u juntas forman siempre diptongo: no hay hiato que marcar.","imagen":"Es llana y acaba en n: no lleva tilde.","carácter":"Es llana y acaba en r: lleva tilde.","caracteres":"Es llana y acaba en s: no lleva tilde.","antigua":"Es llana y acaba en vocal: no lleva tilde.","reunión":"Es aguda y acaba en n: lleva tilde.","eléctrica":"Es esdrújula: siempre lleva tilde.","volcán":"Es aguda y acaba en n: lleva tilde.","acróbata":"Es esdrújula: siempre lleva tilde.","arnés":"Es aguda y acaba en s: lleva tilde."};
+
+const BANCO = {};
+for (const [tema, txt] of Object.entries(PALABRAS))
+  for (const l of txt.split("\n")) {
+    const [ops, nota] = l.split(";");
+    const o = ops.split("|");
+    BANCO["o:" + o[0]] = { tema, frase: "", ops: o, nota: nota || "", ver: o[0] };
+  }
+for (const [tema, frase, ops, nota] of FRASES) {
+  const o = ops.split("|");
+  BANCO["g:" + frase] = { tema, frase, ops: o, nota, ver: frase.includes("___") ? frase.replace("___", o[0]) : o[0] };
+}
+for (const [tema, txt] of Object.entries(PALABRAS_2))
+  for (const l of txt.split("\n")) {
+    const [ops, n] = l.split(";"), o = ops.split("|");
+    BANCO["o:" + o[0]] ??= { tema, frase: "", ops: o, nota: n ? NOTAS[+n] : "", ver: o[0] };
+  }
+for (const [tema, frase, ops, n] of FRASES_2) {
+  const o = ops.split("|");
+  BANCO["g:" + frase] ??= { tema, frase, ops: o, nota: n === "" ? "" : NOTAS[n], ver: frase.includes("___") ? frase.replace("___", o[0]) : o[0] };
+}
+// De qué tipo es la falta, comparando la palabra buena con la mala
+const tipo = (r, m) => {
+  const s = w => w.replace(/[áéíóúü]/g, c => ({ á: "a", é: "e", í: "i", ó: "o", ú: "u", ü: "u" })[c]), q = (re, x) => s(r).replace(re, x) === s(m).replace(re, x);
+  return s(r) === s(m) ? "til" : q(/h/g, "") ? "h" : q(/[bv]/g, "b") ? "bv" : q(/[gj]/g, "g") ? "gj" : q(/ll|y/g, "y") ? "lly" : q(/[mn]/g, "n") ? "mnr" : q(/[xs]/g, "s") ? "xs" : q(/[sc]c|[scz]/g, "s") ? "cz" : "otr";
+};
+const EXAMEN = FRASES_EXAMEN.split("\n").map(f => {
+  const x = f.split(/[{}]/);
+  return { p: x.filter((_, i) => i % 2 === 0), w: x.filter((_, i) => i % 2).map(y => { const [r, m] = y.split("|"), id = "o:" + r; BANCO[id] ??= { tema: tipo(r, m), frase: "", ops: [r, m], nota: NOTAS_EXAMEN[r] || "", ver: r }; return { id, r, m }; }) };
+});
+</script>
+<script>
+{
+  const K = "test-lengua.v1", $ = s => document.querySelector(s), V = $("#vista");
+  const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const menos = n => { const d = new Date(); d.setDate(d.getDate() - n); return dia(d); };
+  const bonita = s => s === dia() ? "Hoy" : s === menos(1) ? "Ayer" : new Date(s + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+  const mezcla = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+  // log: [día, id, 1 acierto | 0 fallo] · fr: último día de cada frase del examen · ex: [día, errores de ortografía, errores de gramática]
+  let E = { log: [], test: null, cfg: { n: 20, modo: "mixto", hora: "09:00" }, fr: {}, ex: [] }, guarda = true;
+  try { const g = JSON.parse(localStorage.getItem(K)); if (g) E = { ...E, ...g, cfg: { ...E.cfg, ...g.cfg } }; } catch { guarda = false; }
+  E.log = E.log.filter(l => BANCO[l[1]]);
+  if (E.test && (!E.test.k || E.test.q.some(q => E.test.k === "ex" ? (q.s === undefined ? q.it.some(x => !BANCO[x[0]]) : !EXAMEN[q.s]) : !BANCO[q[0]]))) E.test = null;
+  const salva = () => { try { localStorage.setItem(K, JSON.stringify(E)); guarda = true; } catch { guarda = false; } };
+
+  const ficha = () => {
+    const m = {};
+    for (const [d, id, ok] of E.log) {
+      const f = m[id] ??= { id, fallos: 0, seg: 0, ult: d, ultFallo: "" };
+      f.ult = d;
+      if (ok) f.seg++; else { f.fallos++; f.seg = 0; f.ultFallo = d; }
+    }
+    return m;
+  };
+  const pendientes = m => Object.values(m).filter(f => f.fallos && f.seg < 2);
+  const esGram = id => id.startsWith("g:");
+  const IDS = Object.keys(BANCO), PARTE = IDS.filter(esGram).length / IDS.length;
+  // Primero lo que no ha salido nunca; después lo que hace más que no sale
+  const porTurno = (a, ult) => mezcla(a).sort((x, y) => { const p = ult(x) || "", q = ult(y) || ""; return p < q ? -1 : p > q ? 1 : 0; });
+
+  const elige = (n, modo) => {
+    const m = ficha(), hoy = dia(), vale = id => modo === "mixto" || (modo === "gramatica") === esGram(id);
+    const rep = pendientes(m).filter(f => vale(f.id) && f.ult !== hoy).sort((a, b) => a.ult < b.ult ? -1 : 1).slice(0, Math.floor(n * .4)).map(f => f.id);
+    const cola = porTurno(IDS.filter(id => vale(id) && !rep.includes(id)), id => m[id]?.ult), falta = n - rep.length;
+    if (modo !== "mixto") return mezcla([...rep, ...cola.slice(0, falta)]);
+    const g = Math.round(falta * PARTE);
+    return mezcla([...rep, ...cola.filter(esGram).slice(0, g), ...cola.filter(id => !esGram(id)).slice(0, falta - g)]);
+  };
+
+  // El examen: 5 frases con 4 palabras subrayadas y 5 bloques de 4 frases
+  const EN_EXAMEN = ["hab", "que", "con", "ver", "homo", "sino", "porq", "jun"];
+  const deExamen = IDS.filter(id => esGram(id) && EN_EXAMEN.includes(BANCO[id].tema) && BANCO[id].frase.includes("___"));
+  const eligeExamen = () => {
+    const m = ficha(), hoy = dia(), pen = new Set(pendientes(m).filter(f => f.ult !== hoy).map(f => f.id));
+    const todas = porTurno(EXAMEN.keys(), s => E.fr[s]), conFallo = todas.filter(s => E.fr[s] !== hoy && EXAMEN[s].w.some(w => pen.has(w.id))).slice(0, 2);
+    const fr = mezcla([...conFallo, ...todas.filter(s => !conFallo.includes(s))].slice(0, 5));
+    const rep = deExamen.filter(id => pen.has(id)).slice(0, 8);
+    const g = mezcla([...rep, ...porTurno(deExamen.filter(id => !rep.includes(id)), id => m[id]?.ult).slice(0, 20 - rep.length)]);
+    const q = fr.map(s => ({ s, v: EXAMEN[s].w.map(() => Math.random() < .4 ? 1 : 0) }));
+    for (let i = 0; i < 20; i += 4) q.push({ it: g.slice(i, i + 4).map(id => [id, Math.random() < .65 ? 1 + Math.floor(Math.random() * (BANCO[id].ops.length - 1)) : 0]) });
+    return q;
+  };
+  const empieza = (k, q) => { E.test = { k, d: dia(), i: 0, r: [], q }; salva(); hoy(); scrollTo(0, 0); };
+  const repaso = ids => empieza("re", ids.map(id => [id, mezcla(BANCO[id].ops.keys())]));
+
+  const racha = () => {
+    const ds = new Set(E.log.map(l => l[0])); let n = 0, i = ds.has(dia()) ? 0 : 1;
+    while (ds.has(menos(i))) { n++; i++; }
+    $("#racha").textContent = n ? plural(n, "día seguido", "días seguidos") : "";
+  };
+
+  const hoja = t => { const n = t.k === "ex" ? 40 : t.q.length, a = t.r.length, b = a + (t.k === "ex" ? 4 : 1); return `<div class="hoja" role="img" aria-label="${a} de ${n} respuestas">${Array.from({ length: n }, (_, i) => `<i class="${i < a ? (t.r[i] ? "s" : "n") : i < b ? "a" : ""}"></i>`).join("")}</div>`; };
+  const porque = id => BANCO[id].nota || `No ${BANCO[id].ops.slice(1).map(o => `«${o}»`).join(" ni ")}.`;
+  const lista = ids => `<ul>${ids.map(id => `<li><b>${BANCO[id].ver}</b><small>${porque(id)}</small></li>`).join("")}</ul>`;
+  const apto = x => x[1] < 6 && x[2] < 6;
+
+  function inicio() {
+    const p = pendientes(ficha()).length, h = E.ex.findLast(x => x[0] === dia());
+    V.innerHTML = `<h2>Examen de hoy</h2><p>Con el formato de la Guardia Civil: 5 frases con 4 palabras subrayadas y 20 frases de gramática. Marca solo lo que esté mal. Con 6 errores en una de las dos partes, no apto.</p>
+      ${h ? `<p><strong>Hoy ya has hecho uno: ${apto(h) ? "apto" : "no apto"}.</strong> ${plural(h[1], "error", "errores")} en ortografía y ${h[2]} en gramática.</p>` : ""}
+      <button class="btn w" id="ex">${h ? "Hacer otro examen" : "Empezar el examen"}</button>
+      <h2 class="sep">Repaso rápido</h2><p>Toca la opción buena. Lo que falles vuelve a salir otro día.</p>
+      <div class="fila"><div><label for="c-n">Preguntas</label><select id="c-n">${[10, 20, 30, 50].map(n => `<option ${n === E.cfg.n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div><label for="c-modo">Contenido</label><select id="c-modo">${[["mixto", "Ortografía y gramática"], ["ortografia", "Solo ortografía"], ["gramatica", "Solo gramática"]].map(([v, n]) => `<option value="${v}" ${v === E.cfg.modo ? "selected" : ""}>${n}</option>`).join("")}</select></div></div>
+      <button class="btn o w" id="ir">Empezar el repaso</button>
+      ${p ? `<p class="peq" style="margin-top:16px">Tienes ${plural(p, "fallo pendiente", "fallos pendientes")} de repasar.</p>` : ""}
+      ${guarda ? "" : `<p class="peq" style="margin-top:16px">Este navegador no deja guardar datos: tus fallos se perderán al cerrar. Prueba fuera del modo privado.</p>`}
+      <p class="peq" style="margin-top:24px">Formato según las <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9982" target="_blank" rel="noopener">bases de 2026</a>. Las preguntas son de práctica, no oficiales.</p>`;
+    $("#c-n").onchange = e => { E.cfg.n = +e.target.value; salva(); };
+    $("#c-modo").onchange = e => { E.cfg.modo = e.target.value; salva(); };
+    $("#ir").onclick = () => repaso(elige(E.cfg.n, E.cfg.modo));
+    $("#ex").onclick = () => empieza("ex", eligeExamen());
+  }
+
+  function final(t) {
+    const mal = [];
+    if (t.k === "ex") t.q.flatMap(q => q.it ? q.it.map(x => x[0]) : EXAMEN[q.s].w.map(w => w.id)).forEach((id, i) => { if (!t.r[i] && !mal.includes(id)) mal.push(id); });
+    else t.q.forEach((q, i) => { if (!t.r[i]) mal.push(q[0]); });
+    const nota = t.k === "ex" ? [t.d, t.r.slice(0, 20).filter(x => !x).length, t.r.slice(20).filter(x => !x).length] : null;
+    V.innerHTML = `${hoja(t)}${nota ? `<p class="nota">${apto(nota) ? "Apto" : "No apto"}</p><ul class="partes"><li><b>Ortografía: ${plural(nota[1], "error", "errores")} de 20</b><small>${nota[1] < 6 ? "Apto" : "No apto: el máximo son 5"}</small></li><li><b>Gramática: ${plural(nota[2], "error", "errores")} de 20</b><small>${nota[2] < 6 ? "Apto" : "No apto: el máximo son 5"}</small></li></ul>`
+      : `<p class="nota">${t.r.filter(Boolean).length} de ${t.q.length}</p><p>${mal.length ? "Repasa lo que has fallado. Volverá a salir en los próximos días." : "Repaso perfecto, sin fallos."}</p>`}
+      <div class="fila"><button class="btn" id="otro">Volver al inicio</button>${mal.length ? `<button class="btn o" id="rep">Repasar estos fallos</button>` : ""}</div>${mal.length ? `<h3>Has fallado</h3>${lista(mal)}` : ""}`;
+    $("#otro").onclick = () => { E.test = null; salva(); hoy(); scrollTo(0, 0); };
+    if (mal.length) $("#rep").onclick = () => repaso(mezcla(mal));
+  }
+
+  const apunta = (t, pares) => { if (t.k === "ex" && t.q[t.i].s !== undefined) E.fr[t.q[t.i].s] = t.d; for (const [id, ok] of pares) { t.r.push(ok); E.log.push([dia(), id, ok]); } t.i++; if (t.k === "ex" && t.i === t.q.length) E.ex.push([t.d, t.r.slice(0, 20).filter(x => !x).length, t.r.slice(20).filter(x => !x).length]); salva(); racha(); };
+  const sigue = t => { $("#res").insertAdjacentHTML("beforeend", `<button class="btn w" id="sig">${t.i < t.q.length ? "Siguiente" : "Ver resultado"}</button>`); $("#sig").onclick = () => { hoy(); scrollTo(0, 0); }; $("#sig").focus({ preventScroll: true }); };
+
+  function pantallaExamen(t) {
+    const q = t.q[t.i], orto = q.s !== undefined, pon = (id, v) => BANCO[id].frase.replace("___", BANCO[id].ops[v]);
+    const it = orto ? EXAMEN[q.s].w.map((w, j) => ({ id: w.id, v: q.v[j], ve: q.v[j] ? w.m : w.r, bien: w.r })) : q.it.map(([id, v]) => ({ id, v, ve: pon(id, v), bien: pon(id, 0) }));
+    const L = orto ? "ABCD" : "abcd";
+    V.innerHTML = `${hoja(t)}<p class="tema">${orto ? `Ortografía, frase ${t.i + 1} de 5` : `Gramática, bloque ${t.i - 4} de 5`}</p><p class="orden">${orto ? "Toca las palabras con falta." : "Toca las frases incorrectas."} <span>Puede haber varias o ninguna.</span></p>
+      ${orto ? `<p class="frase">${EXAMEN[q.s].p.map((x, j) => x + (it[j] ? `<button class="sub" aria-pressed="false" data-j="${j}">${it[j].ve}<small>${L[j]}</small></button>` : "")).join("")}</p>`
+      : it.map((x, j) => `<button class="op" aria-pressed="false" data-j="${j}"><b>${L[j]}</b><span>${x.ve}</span></button>`).join("")}
+      <div class="res" id="res"><button class="btn w" id="cor">Corregir</button></div>`;
+    const bs = [...V.querySelectorAll("[data-j]")];
+    bs.forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+    $("#cor").onclick = () => {
+      const m = bs.map(b => b.getAttribute("aria-pressed") === "true"), ok = it.map((x, j) => m[j] === x.v > 0 ? 1 : 0), a = t.r.length;
+      apunta(t, it.map((x, j) => [x.id, ok[j]]));
+      bs.forEach((b, j) => { b.disabled = true; if (!ok[j]) b.classList.add("n"); else if (it[j].v) b.classList.add("s"); });
+      ok.forEach((o, j) => { V.querySelectorAll(".hoja i")[a + j].className = o ? "s" : "n"; });
+      const fila = it.map((x, j) => x.v || m[j] ? `<li><b>${L[j]}. ${!x.v ? "Estaba bien" : m[j] ? "Bien visto" : "Se te ha escapado"}</b>${x.v ? `Lo correcto es «${x.bien.replace(/\.$/, "")}». ` : `«${x.ve.replace(/\.$/, "")}» es correcto. `}<small>${BANCO[x.id].nota || ""}</small></li>` : "").join("");
+      $("#res").innerHTML = `<p><strong>${ok.every(Boolean) ? "Las cuatro bien." : plural(ok.filter(o => !o).length, "error.", "errores.")}</strong>${fila ? "" : " No había nada que marcar."}</p>${fila ? `<ul class="exp">${fila}</ul>` : ""}`;
+      sigue(t);
+    };
+  }
+
+  function hoy() {
+    if (E.test && E.test.d !== dia()) E.test = null;
+    const t = E.test;
+    if (!t) return inicio();
+    if (t.i >= t.q.length) return final(t);
+    if (t.k === "ex") return pantallaExamen(t);
+    const [id, orden] = t.q[t.i], b = BANCO[id];
+    V.innerHTML = `${hoja(t)}<p class="tema">${TEMAS[b.tema].n}</p><p class="preg">${b.frase ? b.frase.replace("___", "______") : "¿Cuál está bien escrita?"}</p>
+      ${orden.map((o, i) => `<button class="op" data-o="${o}"><b>${"ABC"[i]}</b><span>${b.ops[o]}</span></button>`).join("")}<div class="res" id="res"></div>`;
+    V.querySelectorAll(".op").forEach(x => x.onclick = () => {
+      const o = +x.dataset.o, ok = o === 0 ? 1 : 0;
+      // Se guarda ya: si cierra aquí, la respuesta cuenta y sigue en la siguiente
+      apunta(t, [[id, ok]]);
+      V.querySelectorAll(".op").forEach(y => { y.disabled = true; if (y.dataset.o === "0") y.classList.add("s"); else if (y === x) y.classList.add("n"); });
+      V.querySelectorAll(".hoja i")[t.i - 1].className = ok ? "s" : "n";
+      $("#res").innerHTML = `<p><strong>${ok ? "Correcto." : "No es esa."}</strong> ${b.nota || (ok ? "" : `${b.frase ? "" : `Se escribe «${b.ver}». `}${TEMAS[b.tema].t}`)}</p>`;
+      sigue(t); $("#res").scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function fallos() {
+    const m = ficha(), p = pendientes(m), porDia = {};
+    for (const [d, id, ok] of E.log) if (!ok) (porDia[d] ??= new Set()).add(id);
+    const ds = Object.keys(porDia).sort().reverse();
+    if (!ds.length) { V.innerHTML = `<h2>Mis fallos</h2><p>Aquí se irá guardando, día a día, cada palabra o frase que falles. Todavía no hay ninguna.</p>`; return; }
+    V.innerHTML = `<h2>${p.length ? `${plural(p.length, "pendiente", "pendientes")} de dominar` : "Todo dominado"}</h2><p>Un fallo se da por dominado cuando lo aciertas dos veces seguidas.</p>
+      ${p.length ? `<button class="btn w" id="rep">Repasar solo mis fallos</button>` : ""}
+      ${ds.slice(0, 60).map(d => `<h3>${bonita(d)}</h3><ul>${[...porDia[d]].map(id => { const f = m[id]; return `<li><b>${BANCO[id].ver}</b><small>${TEMAS[BANCO[id].tema].n}. ${f.seg >= 2 ? "Dominado" : f.fallos === 1 ? "Fallado una vez" : `Fallado ${f.fallos} veces`}.</small></li>`; }).join("")}</ul>`).join("")}`;
+    if (p.length) $("#rep").onclick = () => { repaso(mezcla(p.map(f => f.id)).slice(0, 30)); ve("hoy"); };
+  }
+
+  function semana() {
+    const desde = menos(6), l = E.log.filter(x => x[0] >= desde), ex = E.ex.filter(x => x[0] >= desde).reverse();
+    if (!l.length) { V.innerHTML = `<h2>Tu semana</h2><p>Cuando hagas algún examen o repaso verás aquí en qué fallas más y cómo no volver a fallarlo.</p>`; return; }
+    const c = {}; for (const [, id, ok] of l) { const x = c[BANCO[id].tema] ??= { t: 0, m: 0, ids: new Set() }; x.t++; if (!ok) { x.m++; x.ids.add(id); } }
+    const r = Object.entries(c).sort((a, b) => b[1].m / b[1].t - a[1].m / a[1].t || b[1].m - a[1].m), flojo = r.filter(x => x[1].m).sort((a, b) => b[1].m - a[1].m).slice(0, 3), ok = l.filter(x => x[2]).length;
+    V.innerHTML = `<p class="nota">${Math.round(ok / l.length * 100)} %</p><p>de aciertos en los últimos 7 días, con ${plural(l.length, "respuesta", "respuestas")}.</p>
+      ${ex.length ? `<h3>Exámenes: ${ex.filter(apto).length} de ${ex.length} aptos</h3><ul>${ex.slice(0, 10).map(x => `<li><b>${bonita(x[0])}: ${apto(x) ? "apto" : "no apto"}</b><small>${plural(x[1], "error", "errores")} en ortografía y ${x[2]} en gramática.</small></li>`).join("")}</ul>` : ""}
+      ${flojo.length ? `<h3>Qué repasar esta semana</h3><ul>${flojo.map(([k, x]) => `<li><b>${TEMAS[k].n}</b><p>${TEMAS[k].t}</p><small>Has fallado: ${[...x.ids].slice(0, 6).map(id => BANCO[id].ver).join(" · ")}</small></li>`).join("")}</ul>` : ""}
+      <h3>Aciertos por tema</h3>${r.map(([k, x]) => { const p = Math.round((x.t - x.m) / x.t * 100); return `<div style="margin-bottom:12px"><div class="bt"><span>${TEMAS[k].n}</span><span>${x.t - x.m} de ${x.t}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`; }).join("")}`;
+  }
+
+  function aviso() {
+    V.innerHTML = `<h2>Que te avise cada día</h2><p>Elige la hora y añade el aviso a tu calendario. Te saltará todos los días con el enlace al test.</p>
+      <div class="fila"><div><label for="hora">Hora</label><input type="time" id="hora" value="${/^\d\d:\d\d$/.test(E.cfg.hora) ? E.cfg.hora : "09:00"}"></div></div>
+      <div class="fila"><a class="btn" id="goo" target="_blank" rel="noopener">Google Calendar</a><a class="btn o" id="ics" download="test-diario.ics">iPhone u otro calendario</a></div>
+      <h3>Tenla como una app</h3><p>En el menú del navegador, elige «Añadir a pantalla de inicio». Hazlo antes del primer test y entra siempre desde ahí, porque en algunos móviles los fallos no pasan del navegador a la app. Tus fallos se guardan en este móvil y no se envían a ningún sitio; si borras los datos del navegador, se pierden.</p>`;
+    const pon = () => {
+      const [h, mi] = E.cfg.hora.split(":").map(Number), a = new Date(); a.setHours(h, mi, 0, 0); if (a < new Date()) a.setDate(a.getDate() + 1);
+      const f = d => dia(d).replaceAll("-", "") + "T" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "00", b = new Date(+a + 6e5), url = location.protocol.startsWith("http") ? location.href.split("#")[0] : "";
+      $("#goo").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "Test diario de lengua", dates: f(a) + "/" + f(b), recur: "RRULE:FREQ=DAILY", details: url });
+      const t = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Test diario//ES", "BEGIN:VEVENT", "UID:test-diario-lengua", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART:" + f(a), "DTEND:" + f(b), "RRULE:FREQ=DAILY", "SUMMARY:Test diario de lengua", ...(url ? ["URL:" + url, "DESCRIPTION:" + url] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Test diario de lengua", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      $("#ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(t);
+    };
+    $("#hora").onchange = e => { if (e.target.value) { E.cfg.hora = e.target.value; salva(); pon(); } };
+    pon();
+  }
+
+
+  const T = { hoy, fallos, semana, aviso };
+  function ve(k) { for (const x in T) $("#t-" + x).setAttribute("aria-selected", x === k); T[k](); scrollTo(0, 0); }
+  for (const k in T) $("#t-" + k).onclick = () => ve(k);
+  // Al volver a la página otro día, empieza de nuevo
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && E.test && E.test.d !== dia()) { racha(); ve("hoy"); } });
+  racha(); ve("hoy");
+}
+</script>
+</body>
+</html>
